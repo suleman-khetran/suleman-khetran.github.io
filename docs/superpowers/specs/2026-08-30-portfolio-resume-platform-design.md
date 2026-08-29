@@ -241,19 +241,35 @@ These are content-layer facts, not code, and each is tracked to resolution.
 
 | # | Issue | Resolution |
 |---|---|---|
-| 1 | `index.md` contains another person's resume — CharaChorder "Nexus", Red Hat partner onboarding, OpenShift certifications | Confirmed by user as not theirs; delete |
-| 2 | Bachelor's entry reads "University of Coimbra, Master of Electrical Engineering, 2011–2015" | **Blocked** — awaiting correct university, degree name, and years |
-| 3 | Years of experience stated as "4+", "5+", and "6+" across pages | Standardize to a single computed figure derived from role dates |
-| 4 | "commisioning", "experiance", "Refrences" misspelled | Corrected; `/experiance/` kept as a redirect only |
-| 5 | Team size supervised | **Blocked** — awaiting number |
-| 6 | Park-in / park-out cycle time reduction | **Blocked** — awaiting percentage or seconds |
-| 7 | System scale — vehicles, motion axes, PLCs, I/O points | **Blocked** — awaiting numbers |
-| 8 | Uptime, commissioning time, or cost savings | **Blocked** — awaiting numbers |
-| 9 | Contact details — email, city, phone | **Blocked** — awaiting confirmation |
+| 1 | `index.md` contains another person's resume — CharaChorder "Nexus", Red Hat partner onboarding, OpenShift certifications | Confirmed not theirs; delete |
+| 2 | Bachelor's entry reads "University of Coimbra, Master of Electrical Engineering, 2011–2015" | **Resolved** — BE Electrical Engineering, Bahria University, 2011–2016 |
+| 3 | Coimbra listed as a second master's degree | **Resolved** — it was a one-year Erasmus exchange within the Kocaeli MSc, not a separate credential. Listed as an exchange line under the MSc. |
+| 4 | Years of experience stated as "4+", "5+", and "6+" | Standardize to a single computed figure derived from role dates |
+| 5 | "commisioning", "experiance", "Refrences" misspelled | Corrected; `/experiance/` kept as a redirect only |
+| 6 | Team size supervised | **Resolved** — 11: 3 electrical, 6 mechanical, 1 IT, 1 administrative |
+| 7 | Park-in / park-out cycle time reduction | **Resolved** — ~25% faster retrieval, via a pathfinding algorithm derived from published research |
+| 8 | Commissioning time and cost saving | **Resolved** — ~40% less on-site commissioning time per project |
+| 9 | Configuration tool adoption scale | **Partial** — adopted company-wide beyond the candidate's own projects; exact site count not supplied, so no number is claimed |
+| 10 | Contact details | **Resolved** — suleman.0101@gmail.com, Istanbul, Türkiye, LinkedIn / GitHub / ORCID. No phone number. |
 
-Blocked items are represented by `needsMetric: true` in the content files. The site is
-built and reviewable with those markers visible; the production build and the PDF are
-gated on their resolution.
+### Verified education record
+
+- **BE Electrical Engineering**, Bahria University — 2011–2016 (4 years)
+- **MSc Electrical Engineering**, Kocaeli University — 2018–2022; thesis
+  *Efficient Fault Detection Technique in Power System by Machine Learning using Fault
+  Indicator Patterns*. Includes a one-year Erasmus exchange at the **University of
+  Coimbra** (2019–2020), Department of Electrical and Computer Engineering / Institute
+  of Systems and Robotics, on data-driven model-free fault detection using polynomial
+  regression and CART classifiers.
+
+The Coimbra period is a single line under the MSc, not a separate degree entry. The
+"Research Assistant, Universidade de Coimbra" item currently listed as employment is
+reclassified as research conducted during the exchange, unless confirmed to have been a
+separately contracted paid position.
+
+Any metric that later proves unavailable is represented by `needsMetric: true` in the
+content files. The site is built and reviewable with those markers visible; the
+production build and the PDF are gated on their resolution.
 
 ## 12. Resume content rules applied
 
@@ -313,11 +329,12 @@ integrate search, wire the GitHub Actions workflow.
 
 ## 15. Open questions
 
-1. The correct Bachelor's university, degree, and years (blocker for `/research/` and
-   the resume's education section)
-2. The four Parkolay metrics (blockers for the production build)
-3. Whether a phone number appears on the resume
-4. Whether a custom domain is wanted, which would add a `CNAME`
-5. Which of the two visual directions to build
+All production blockers are resolved. Remaining, none of which block any phase:
 
-None block Phase 1 or the design-system work in Phase 2.
+1. How many sites the configuration tool was ultimately deployed to company-wide — a
+   number would strengthen that bullet, which currently claims adoption without a count
+2. Whether the Coimbra research assistantship was a paid contracted position or research
+   undertaken during the Erasmus exchange — this decides whether it appears under
+   Experience or under Education
+3. Whether a custom domain is wanted, which would add a `CNAME`
+4. Which of the two visual directions to build
