@@ -54,3 +54,21 @@ describe('totalExperienceYears', () => {
     expect(years).toBe(5);
   });
 });
+
+describe('date validation', () => {
+  it('rejects a day that does not exist in the month', () => {
+    expect(() => formatDate('2022-02-30')).toThrow(/Invalid ISO date: 2022-02-30/);
+  });
+
+  it('rejects an out-of-range month', () => {
+    expect(() => formatDate('2022-13-01')).toThrow(/Invalid ISO date/);
+  });
+
+  it('rejects a malformed string', () => {
+    expect(() => formatDate('not-a-date')).toThrow(/Invalid ISO date/);
+  });
+
+  it('accepts a real leap day', () => {
+    expect(formatDate('2024-02-29')).toBe('February 2024');
+  });
+});

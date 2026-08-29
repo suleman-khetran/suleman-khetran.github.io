@@ -9,8 +9,22 @@ const EN_DASH = '–';
 export type DateRange = { start: string; end: string | 'Present' };
 
 function parse(iso: string): Date {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!match) throw new Error(`Invalid ISO date: ${iso}`);
+
+  const [, year, month, day] = match;
   const d = new Date(`${iso}T00:00:00Z`);
   if (Number.isNaN(d.getTime())) throw new Error(`Invalid ISO date: ${iso}`);
+
+  // Reject calendar rollover: new Date('2022-02-30') silently becomes 2 March.
+  if (
+    d.getUTCFullYear() !== Number(year) ||
+    d.getUTCMonth() + 1 !== Number(month) ||
+    d.getUTCDate() !== Number(day)
+  ) {
+    throw new Error(`Invalid ISO date: ${iso}`);
+  }
+
   return d;
 }
 
