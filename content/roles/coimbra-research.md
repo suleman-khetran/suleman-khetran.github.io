@@ -14,7 +14,7 @@ titles:
     end: "2020-07-31"
     bullets:
       - text: >-
-          Developed a data-driven, model-free fault detection method for industrial
-          bottle inflation using polynomial regression and a CART classifier, delivering
-          1 dissertation during a one-year Erasmus exchange.
+          Developed a model-free fault detection method for industrial bottle inflation
+          using polynomial regression and a CART classifier, yielding 1 dissertation during
+          a one-year Erasmus exchange.
 ---

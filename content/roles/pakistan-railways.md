@@ -20,25 +20,22 @@ titles:
     end: "2018-07-18"
     bullets:
       - text: >-
-          Automated electrical load balancing across 2 generator sets of 350 kVA each
-          using a Siemens SIMATIC S7-1200 programmed in TIA Portal, reducing running
-          cost and improving generation efficiency.
+          Automated load balancing across 2 generator sets of 350 kVA each using a Siemens
+          S7-1200 in TIA Portal, cutting running cost and improving efficiency.
       - text: >-
-          Revised structured-text safety programs on Delta controllers in CoDeSys 3.5
-          for 2 machine classes, bending and tamping, interfacing load cells, pneumatic
-          valves, and hydraulic actuators.
+          Revised structured-text safety programs on Delta controllers in CoDeSys 3.5 for 2
+          machine classes — bending and tamping — interfacing load cells, pneumatic valves,
+          and hydraulic actuators.
       - text: >-
           Designed and programmed 1 spring-manufacturing machine driven by Delta servo
           motors and drives over CANopen.
       - text: >-
-          Installed controllers and electrical panels for a train wagon manufacturing
-          plant running asynchronous and encoder-equipped servo motors on 2 drive
-          families, Delta and Danfoss.
+          Installed controllers and panels for a train-wagon plant running asynchronous and
+          encoder-equipped servo motors on 2 drive families, Delta and Danfoss.
       - text: >-
-          Designed a generator control system using Schneider Electric and EATON
-          components and produced electrical plans and P&ID diagrams in EPLAN for 2
-          generator sets.
+          Designed a generator control system on Schneider Electric and EATON components,
+          with electrical plans and P&ID diagrams in EPLAN for 2 generator sets.
       - text: >-
-          Prepared cost reports across 5 categories, covering project, construction,
-          operation and maintenance, procurement, and installation costs.
+          Prepared cost reports across 5 categories: project, construction, operation and
+          maintenance, procurement, and installation.
 ---
