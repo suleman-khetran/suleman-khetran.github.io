@@ -35,14 +35,21 @@ describe('bulletStartsWithBannedPhrase', () => {
 
 describe('validateBullet', () => {
   it('throws when a bullet lacks a metric and is not marked', () => {
-    expect(() => validateBullet('Worked on parking systems.', {})).toThrow(/metric/i);
+    expect(() => validateBullet('Commissioned parking systems for industrial clients.', {}))
+      .toThrow(/metric/i);
   });
 
   it('does not throw when explicitly marked as needing a metric', () => {
-    expect(() => validateBullet('Worked on parking systems.', { needsMetric: true })).not.toThrow();
+    expect(() => validateBullet('Commissioned parking systems for industrial clients.', { needsMetric: true }))
+      .not.toThrow();
   });
 
   it('throws on a banned opening even when quantified', () => {
     expect(() => validateBullet('We shipped 4 systems.', {})).toThrow(/We/);
+  });
+
+  it('enforces the banned opening even when the metric is deferred', () => {
+    expect(() => validateBullet('Worked on 6 parking systems.', { needsMetric: true }))
+      .toThrow(/Worked on/);
   });
 });

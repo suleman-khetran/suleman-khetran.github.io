@@ -20,20 +20,14 @@ export function bulletStartsWithBannedPhrase(text: string): string | null {
 }
 
 export function validateBullet(text: string, opts: { needsMetric?: boolean }): void {
-  // A bullet explicitly marked `needsMetric: true` is a known-unquantified
-  // bullet under review (see task-3-report.md for why this also exempts it
-  // from the banned-opening check): it is not yet held to the full quality
-  // gate. Everything else must clear the metric check before the
-  // banned-opening check, in that order, so a bullet with no digit and a
-  // banned opening reports the metric violation first.
-  if (opts.needsMetric) return;
-
-  if (!bulletHasMetric(text)) {
-    throw new Error(`Bullet contains no metric: ${text}`);
-  }
-
+  // The banned-opening rule is unconditional: it applies even to a bullet
+  // marked `needsMetric: true`, since that flag only means "the number is
+  // not filled in yet," not "this sentence is exempt from being well-formed."
   const banned = bulletStartsWithBannedPhrase(text);
   if (banned) {
     throw new Error(`Bullet opens with banned phrase "${banned}": ${text}`);
+  }
+  if (!opts.needsMetric && !bulletHasMetric(text)) {
+    throw new Error(`Bullet contains no metric: ${text}`);
   }
 }
