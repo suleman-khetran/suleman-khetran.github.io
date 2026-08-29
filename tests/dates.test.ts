@@ -1,0 +1,52 @@
+import { describe, it, expect } from 'vitest';
+import { formatDate, formatRange, totalExperienceYears } from '../src/lib/dates';
+
+describe('formatDate', () => {
+  it('includes the month for recent dates', () => {
+    expect(formatDate('2022-03-27')).toBe('March 2022');
+  });
+
+  it('omits the month for dates before 2022', () => {
+    expect(formatDate('2016-06-22')).toBe('2016');
+  });
+
+  it('honours forceMonth', () => {
+    expect(formatDate('2016-06-22', { forceMonth: true })).toBe('June 2016');
+  });
+});
+
+describe('formatRange', () => {
+  it('joins with an en dash and spaces', () => {
+    expect(formatRange('2021-02-16', '2022-03-27')).toBe('February 2021 – March 2022');
+  });
+
+  it('renders an open range as Present', () => {
+    expect(formatRange('2022-03-27', 'Present')).toBe('March 2022 – Present');
+  });
+});
+
+describe('totalExperienceYears', () => {
+  it('sums non-overlapping ranges and rounds down', () => {
+    const now = new Date('2026-08-30');
+    const years = totalExperienceYears(
+      [
+        { start: '2016-06-22', end: '2018-07-18' },
+        { start: '2021-02-16', end: 'Present' },
+      ],
+      now,
+    );
+    expect(years).toBe(7);
+  });
+
+  it('does not double count overlapping ranges', () => {
+    const now = new Date('2026-08-30');
+    const years = totalExperienceYears(
+      [
+        { start: '2021-02-16', end: 'Present' },
+        { start: '2022-03-27', end: 'Present' },
+      ],
+      now,
+    );
+    expect(years).toBe(5);
+  });
+});
