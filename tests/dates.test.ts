@@ -16,8 +16,12 @@ describe('formatDate', () => {
 });
 
 describe('formatRange', () => {
-  it('joins with an en dash and spaces', () => {
-    expect(formatRange('2021-02-16', '2022-03-27')).toBe('February 2021 – March 2022');
+  it('forces months when asked, for promotion boundaries', () => {
+    expect(formatRange('2021-02-16', '2022-03-27', { forceMonth: true })).toBe('February 2021 – March 2022');
+  });
+
+  it('drops the month for old dates by default', () => {
+    expect(formatRange('2016-06-22', '2018-07-18')).toBe('2016 – 2018');
   });
 
   it('renders an open range as Present', () => {

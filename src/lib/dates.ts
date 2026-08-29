@@ -21,9 +21,13 @@ export function formatDate(iso: string, opts: { forceMonth?: boolean } = {}): st
   return `${MONTHS[d.getUTCMonth()]} ${year}`;
 }
 
-export function formatRange(start: string, end: string | 'Present'): string {
-  const left = formatDate(start, { forceMonth: true });
-  const right = end === 'Present' ? 'Present' : formatDate(end, { forceMonth: true });
+export function formatRange(
+  start: string,
+  end: string | 'Present',
+  opts: { forceMonth?: boolean } = {},
+): string {
+  const left = formatDate(start, opts);
+  const right = end === 'Present' ? 'Present' : formatDate(end, opts);
   return `${left} ${EN_DASH} ${right}`;
 }
 
