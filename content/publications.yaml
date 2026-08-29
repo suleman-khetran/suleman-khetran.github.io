@@ -1,0 +1,16 @@
+- id: icomnas-2021
+  title: >-
+    Efficient Fault Detection Technique in Power System by Machine Learning using Fault
+    Indicator Patterns
+  venue: ICOMNAS, Ankara, Türkiye
+  isbn: 978-605-71156-0-7
+  date: December 2021
+  url: https://www.icomnas.org/wp-content/uploads/2021/12/icenss-Ozet-Kitapcigi-2-1.pdf
+  order: 1
+- id: ikcu-2018
+  title: Efficient Jamming of Electromagnetic Spectrum of Frequency Modulation Technique
+  venue: İzmir Kâtip Çelebi University
+  isbn: 978-605-81050-0-3
+  date: May 2018
+  url: https://sciencecon.org/2018-2/
+  order: 2

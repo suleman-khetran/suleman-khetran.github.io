@@ -1,0 +1,20 @@
+- id: kocaeli-msc
+  institution: Kocaeli University
+  degree: MSc Electrical Engineering
+  start: "2018-09-01"
+  end: "2022-06-30"
+  thesis: >-
+    Efficient Fault Detection Technique in Power System by Machine Learning using Fault
+    Indicator Patterns
+  note: >-
+    Included a one-year Erasmus exchange at the University of Coimbra, Portugal
+    (2019–2020), Department of Electrical and Computer Engineering and Institute of
+    Systems and Robotics.
+  order: 1
+- id: bahria-be
+  institution: Bahria University
+  degree: BE Electrical Engineering
+  start: "2011-09-01"
+  end: "2016-06-30"
+  note: Final year project — long-range signal amplifier using discrete components.
+  order: 2
