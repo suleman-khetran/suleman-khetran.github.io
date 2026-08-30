@@ -329,12 +329,16 @@ integrate search, wire the GitHub Actions workflow.
 
 ## 15. Open questions
 
-All production blockers are resolved. Remaining, none of which block any phase:
+Resolved 2026-08-30 by the candidate: the Coimbra Erasmus exchange dates
+(September 2019 – July 2020) are CONFIRMED correct, so the computed 8-year
+experience figure rests on verified data. GitHub Pages source has been set to
+"GitHub Actions".
+
+Remaining, none of which block anything:
 
 1. How many sites the configuration tool was ultimately deployed to company-wide — a
    number would strengthen that bullet, which currently claims adoption without a count
 2. Whether the Coimbra research assistantship was a paid contracted position or research
-   undertaken during the Erasmus exchange — this decides whether it appears under
-   Experience or under Education
+   undertaken during the Erasmus exchange — it is currently rendered as research under
+   the MSc, not as employment
 3. Whether a custom domain is wanted, which would add a `CNAME`
-4. Which of the two visual directions to build
