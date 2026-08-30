@@ -1,0 +1,52 @@
+# Muhammad Suleman Khetran
+
+> Automation and controls engineer based in Istanbul, Türkiye, with 8 years in
+> industrial commissioning, PLC programming and SCADA development. Commissioned
+> 15 automated parking installations across 5 countries on Siemens SIMATIC
+> S7-1200 and Allen-Bradley FLEX 5000, leading an 11-person site team. Built the
+> company-wide Python and OPC UA SCADA platform that configures systems from a
+> database, cutting on-site commissioning roughly 40% per project.
+
+## Roles considered
+Automation Engineer, Controls Engineer, Commissioning Engineer, Site Engineer,
+PLC Engineer, SCADA Engineer.
+
+## Contact
+- Email: suleman.0101@gmail.com
+- LinkedIn: https://www.linkedin.com/in/Suleman0101
+- GitHub: https://github.com/suleman-khetran
+- ORCID: https://orcid.org/0000-0002-5983-3555
+- Location: Istanbul, Türkiye
+
+## Experience
+- Electrical Automation Engineer, Parkolay, Istanbul (March 2022 - Present)
+- Electronic Engineer, Parkolay, Istanbul (February 2021 - March 2022)
+- Research Assistant, University of Coimbra, Portugal (2019 - 2020, Erasmus)
+- Assistant Electrical Engineer, Pakistan Railways, Rawalpindi (2016 - 2018)
+
+## Core technologies
+- Controllers: Siemens SIMATIC S7-1200, TIA Portal, Allen-Bradley FLEX 5000,
+  RSLogix 5000, CoDeSys, Structured Text, Ladder Logic, Lenze, Delta, GMT
+- Protocols: OPC UA, PROFINET, EtherNet/IP, Modbus RTU/TCP, CANopen DS402
+- SCADA and HMI: SCADA development, BabylonJS 3D HMI, Siemens KTP700,
+  Lenze p300, Delta DOP-107BV, Raspberry Pi HMI
+- Software: Python, C++, JavaScript, TypeScript, SQL, Bash, Docker,
+  PostgreSQL, SQLite, OpenCV, Linux, Git
+- Electrical: EPLAN, SolidWorks Electrical, panel design, motor drives and
+  inverters, SICK safety controllers, LiDAR object detection
+
+## Education
+- MSc Electrical Engineering, Kocaeli University (2018 - 2022), including a
+  one-year Erasmus exchange at the University of Coimbra
+- BE Electrical Engineering, Bahria University (2011 - 2016)
+
+## Publications
+- Efficient Fault Detection Technique in Power System by Machine Learning using
+  Fault Indicator Patterns. ICOMNAS, Ankara, December 2021. ISBN 978-605-71156-0-7
+- Efficient Jamming of Electromagnetic Spectrum of Frequency Modulation
+  Technique. Izmir Katip Celebi University, May 2018. ISBN 978-605-81050-0-3
+
+## Pages
+- https://suleman-khetran.github.io/ : portfolio
+- https://suleman-khetran.github.io/Muhammad-Suleman-Khetran-CV.pdf : CV (PDF)
+- https://suleman-khetran.github.io/Muhammad-Suleman-Khetran-CV.md : CV (Markdown)

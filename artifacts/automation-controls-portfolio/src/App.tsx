@@ -82,18 +82,11 @@ const capabilities = [
 
 const experience = [
   {
-    year: '2023—26',
-    role: 'Lead Developer',
-    company: 'ParkMatrix AGV',
-    description: 'Designed a multi-AGV control architecture over LoRa, selecting materials against IEC 61800-5-1, IEC 60204-1, and SIL-3 requirements.',
-    accent: 'orange',
-  },
-  {
     year: '2022—now',
     role: 'Electrical Automation Engineer',
     company: 'Parkolay',
-    description: 'Commissioned 6 robotic parking systems and 9 semi-automatic hydraulic stackers across Türkiye, USA, UAE, Australia, and Israel. Led an 11-person site team from drawings to handover.',
-    accent: 'blue',
+    description: 'Commissioned 6 robotic parking systems and 9 semi-automatic hydraulic stackers across Türkiye, USA, UAE, Australia, and Israel. Led an 11-person site team from drawings to handover. Led the ParkMatrix AGV development, designing a multi-AGV control architecture over LoRa and selecting materials against IEC 61800-5-1, IEC 60204-1, and SIL-3 requirements.',
+    accent: 'orange',
   },
   {
     year: '2021—22',
@@ -316,9 +309,9 @@ function Home() {
     { id: '04', title: 'Commission', detail: 'test, tune, train, hand over', icon: HardHat },
   ], []);
 
-  const copyName = async () => {
+  const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('Muhammad Suleman Khetran');
+      await navigator.clipboard.writeText('suleman.0101@gmail.com');
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -483,30 +476,6 @@ function Home() {
                   Download the full CV <ArrowRight size={16} className="transition-transform group-hover:translate-x-2" />
                 </button>
               </div>
-               <div className="mt-24 border-t border-[hsla(var(--primary-foreground),.16)] pt-8" data-testid="timeline">
-                 <div className="flex flex-wrap items-end justify-between gap-5">
-                   <div>
-                     <p className="font-mono-ui text-[10px] uppercase tracking-[.16em] text-orange-300">The full record</p>
-                     <h3 className="mt-3 font-display text-4xl leading-none tracking-[-.05em] sm:text-5xl">Every role, research post, and degree.</h3>
-                   </div>
-                   <p className="max-w-xs text-sm leading-6 text-slate-400">One continuous line from electrical foundations to international commissioning and industrial software.</p>
-                 </div>
-                 <div className="mt-10">
-                   {fullTimeline.map((item) => (
-                     <article key={`${item.year}-${item.title}`} className="group grid gap-4 border-t border-[hsla(var(--primary-foreground),.16)] py-7 sm:grid-cols-[90px_1fr_190px] sm:items-start sm:gap-6" data-testid={`timeline-${item.year}-${item.kind.toLowerCase()}`}>
-                       <span className="font-display text-3xl tracking-[-.04em] text-orange-300">{item.year}</span>
-                       <div>
-                         <div className="flex flex-wrap items-center gap-3">
-                           <span className="border border-[hsla(var(--primary-foreground),.25)] px-2 py-1 font-mono-ui text-[9px] uppercase tracking-[.12em] text-slate-300">{item.kind}</span>
-                           <h4 className="font-display text-2xl tracking-[-.03em] transition-colors group-hover:text-orange-300">{item.title}</h4>
-                         </div>
-                         <p className="mt-2 text-sm text-slate-400">{item.place}</p>
-                       </div>
-                       <span className="font-mono-ui text-[10px] uppercase leading-5 tracking-[.1em] text-slate-400 sm:pt-2 sm:text-right">{item.date}</span>
-                     </article>
-                   ))}
-                 </div>
-               </div>
             </div>
           </div>
         </section>
@@ -663,6 +632,35 @@ function Home() {
           </Reveal>
         </section>
 
+        <section id="timeline" className="scroll-mt-24 bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]">
+          <div className="mx-auto max-w-[1240px] px-5 py-28 sm:px-8 lg:px-10 lg:py-36">
+                 <div data-testid="timeline">
+                   <div className="flex flex-wrap items-end justify-between gap-5">
+                     <div>
+                       <p className="font-mono-ui text-[10px] uppercase tracking-[.16em] text-orange-300">The full record</p>
+                       <h3 className="mt-3 font-display text-4xl leading-none tracking-[-.05em] sm:text-5xl">Every role, research post, and degree.</h3>
+                     </div>
+                     <p className="max-w-xs text-sm leading-6 text-slate-400">One continuous line from electrical foundations to international commissioning and industrial software.</p>
+                   </div>
+                   <div className="mt-10">
+                     {fullTimeline.map((item) => (
+                       <article key={`${item.year}-${item.title}`} className="group grid gap-4 border-t border-[hsla(var(--primary-foreground),.16)] py-7 sm:grid-cols-[90px_1fr_190px] sm:items-start sm:gap-6" data-testid={`timeline-${item.year}-${item.kind.toLowerCase()}`}>
+                         <span className="font-display text-3xl tracking-[-.04em] text-orange-300">{item.year}</span>
+                         <div>
+                           <div className="flex flex-wrap items-center gap-3">
+                             <span className="border border-[hsla(var(--primary-foreground),.25)] px-2 py-1 font-mono-ui text-[9px] uppercase tracking-[.12em] text-slate-300">{item.kind}</span>
+                             <h4 className="font-display text-2xl tracking-[-.03em] transition-colors group-hover:text-orange-300">{item.title}</h4>
+                           </div>
+                           <p className="mt-2 text-sm text-slate-400">{item.place}</p>
+                         </div>
+                         <span className="font-mono-ui text-[10px] uppercase leading-5 tracking-[.1em] text-slate-400 sm:pt-2 sm:text-right">{item.date}</span>
+                       </article>
+                     ))}
+                   </div>
+                 </div>
+          </div>
+        </section>
+
         <section id="contact" className="scroll-mt-24 bg-[hsl(var(--accent))]">
           <div className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8 lg:px-10 lg:py-32">
             <Reveal>
@@ -672,10 +670,16 @@ function Home() {
                   <h2 className="max-w-3xl font-display text-6xl leading-[.87] tracking-[-.07em] text-[hsl(var(--accent-foreground))] sm:text-8xl">Have a machine<br />that needs to work?</h2>
                 </div>
                 <div>
-                  <p className="text-lg leading-8 text-[hsla(var(--accent-foreground),.78)]">For commissioning, controls architecture, industrial software, or a thoughtful conversation about a difficult system, start here.</p>
-                  <button onClick={copyName} className="mt-8 flex items-center gap-3 border-2 border-[hsl(var(--accent-foreground))] px-5 py-3.5 text-sm font-bold text-[hsl(var(--accent-foreground))] transition-colors hover:bg-[hsl(var(--accent-foreground))] hover:text-[hsl(var(--accent))]" data-testid="button-copy-name">
-                    {copied ? <Check size={16} /> : <Mail size={16} />} {copied ? 'Name copied' : 'Copy name to start an introduction'}
-                  </button>
+                  <p className="text-lg leading-8 text-[hsla(var(--accent-foreground),.78)]">Open to automation and controls engineering, commissioning and site engineering, and PLC/SCADA roles. For a difficult system, or a thoughtful conversation about one, start here.</p>
+                  <a href="mailto:suleman.0101@gmail.com?subject=Automation%20%26%20Controls%20role" className="mt-8 inline-flex items-center gap-3 border-2 border-[hsl(var(--accent-foreground))] px-5 py-3.5 text-sm font-bold text-[hsl(var(--accent-foreground))] transition-colors hover:bg-[hsl(var(--accent-foreground))] hover:text-[hsl(var(--accent))]" data-testid="link-email">
+                    <Mail size={16} /> suleman.0101@gmail.com
+                  </a>
+                  <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-mono-ui text-[11px] font-bold uppercase tracking-[.14em] text-[hsl(var(--accent-foreground))]">
+                    <a href="https://www.linkedin.com/in/Suleman0101" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4" data-testid="link-linkedin">LinkedIn</a>
+                    <a href="https://github.com/suleman-khetran" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4" data-testid="link-github">GitHub</a>
+                    <a href="https://orcid.org/0000-0002-5983-3555" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4" data-testid="link-orcid">ORCID</a>
+                    <button onClick={copyEmail} className="underline underline-offset-4" data-testid="button-copy-email">{copied ? 'Email copied' : 'Copy email'}</button>
+                  </div>
                 </div>
               </div>
             </Reveal>
