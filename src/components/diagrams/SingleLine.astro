@@ -45,10 +45,6 @@
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
       </filter>
 
-      <marker id="sld-arrow" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto">
-        <path d="M0,0 L4,8 L8,0" class="marker-path" />
-      </marker>
-
       <g class="sld-linework" filter="url(#sld-sketch)">
         <!-- Facility frame -->
         <rect x="24" y="10" width="852" height="580" rx="2" class="line-hair" />
@@ -106,7 +102,8 @@
         <line x1="680" y1="315" x2="680" y2="346" class="line-med" />
         <circle cx="680" cy="362" r="16" class="line-thin" />
         <circle cx="680" cy="382" r="16" class="line-thin" />
-        <line x1="680" y1="398" x2="680" y2="436" class="line-thin" marker-end="url(#sld-arrow)" />
+        <line x1="680" y1="398" x2="680" y2="450" class="line-thin" />
+        <line x1="668" y1="450" x2="692" y2="450" class="line-thin" />
       </g>
 
       <!-- Crisp (unfiltered) text: symbol labels -->
@@ -115,13 +112,13 @@
       <text x="220" y="406" class="sym-label">M</text>
       <text x="450" y="516" class="sym-label">M</text>
       <text x="450" y="424" class="box-label">VFD</text>
-      <text x="450" y="364" class="k-label">K1</text>
+      <text x="472" y="364" class="k-label">K1</text>
 
       <!-- Annotations: leader lines with technical labels -->
       <g class="annotations">
         <g class="callout">
-          <path d="M 280 65 L 280 44 L 280 34" class="leader" />
-          <text x="280" y="26" class="label label-center">2&#215; 350 kVA generator sets &#183; EPLAN electrical plans &amp; P&amp;ID, Pakistan Railways</text>
+          <path d="M 180 55 L 180 44 L 380 44 L 380 55 M 280 44 L 280 32" class="leader" />
+          <text x="280" y="24" class="label label-center">2&#215; 350 kVA gensets &#183; EPLAN plans &amp; P&amp;ID, Pakistan Railways</text>
         </g>
         <g class="callout">
           <path d="M 293 195 L 330 195 L 356 190" class="leader" />
@@ -136,12 +133,12 @@
           <text x="582" y="388" class="label">VFD &#183; variable-frequency motor drive</text>
         </g>
         <g class="callout">
-          <path d="M 664 374 L 610 398 L 586 410" class="leader" />
-          <text x="560" y="424" class="label">Control transformer &#183; steps to control-circuit voltage</text>
+          <path d="M 680 450 L 680 478 L 680 486" class="leader" />
+          <text x="680" y="500" class="label label-center">Control transformer &#183; control-circuit voltage</text>
         </g>
         <g class="callout">
-          <path d="M 120 288 L 100 275 L 84 270" class="leader" />
-          <text x="80" y="266" class="label label-right">PE &#183; protective earth</text>
+          <path d="M 120 288 L 100 278 L 84 274" class="leader" />
+          <text x="40" y="270" class="label">PE &#183; protective earth</text>
         </g>
       </g>
 

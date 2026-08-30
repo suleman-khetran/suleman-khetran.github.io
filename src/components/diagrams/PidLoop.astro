@@ -1,0 +1,161 @@
+---
+/**
+ * See src/components/diagrams/README.md for the house style this follows
+ * (stroke system, hand-drawn filter, annotation/leader convention, caption
+ * and accessibility patterns). Compact, inline-scale diagram — sits in
+ * body text, not full width.
+ *
+ * Subject: a P&ID fragment to ISA-5.1 convention — a level control loop on
+ * a day tank, the kind of fragment behind generator fuel-supply control
+ * (content/roles/pakistan-railways.md: "electrical plans and P&ID diagrams
+ * in EPLAN for 2 generator sets"). LT-101 (field-mounted transmitter, plain
+ * bubble) reports level to LIC-101 (panel-mounted controller, bubble with a
+ * single bar) over an electric 4–20 mA signal (dashed line); LIC-101 drives
+ * LY-101, an electropneumatic converter, which supplies a pneumatic signal
+ * (hashed line) to the diaphragm actuator on control valve LV-101.
+ */
+---
+<figure class="diagram diagram--inline reveal-on-enter">
+  <div class="diagram-frame">
+    <svg
+      viewBox="0 0 420 260"
+      role="img"
+      aria-labelledby="pid-title pid-desc"
+      class="diagram-svg"
+    >
+      <title id="pid-title">P&ID fragment: day-tank level control loop, ISA-5.1</title>
+      <desc id="pid-desc">
+        A piping and instrumentation diagram fragment showing a day tank with a
+        field-mounted level transmitter LT-101 sending an electric 4 to 20 milliamp signal,
+        drawn as a dashed line, to panel-mounted level controller LIC-101. The controller
+        sends an electric signal to electropneumatic converter LY-101, which sends a
+        pneumatic signal, drawn as a hashed line, to the diaphragm actuator on control valve
+        LV-101, throttling the fuel feed into the tank.
+      </desc>
+
+      <filter id="pid-sketch" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.016 0.04" numOctaves="2" seed="23" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <g class="pid-linework" filter="url(#pid-sketch)">
+        <!-- Vessel: day tank -->
+        <rect x="24" y="70" width="70" height="120" rx="2" class="line-med" />
+        <line x1="30" y1="132" x2="88" y2="132" class="line-thin dashed level-line" />
+
+        <!-- LT stub from vessel wall -->
+        <line x1="94" y1="130" x2="115" y2="130" class="line-thin" />
+        <!-- LT-101: field-mounted, plain bubble -->
+        <circle cx="130" cy="130" r="15" class="line-med" />
+
+        <!-- Electric signal: LT to LIC -->
+        <line x1="130" y1="115" x2="130" y2="75" class="line-thin dashed signal-electric" />
+        <!-- LIC-101: panel-mounted, single bar -->
+        <circle cx="130" cy="60" r="15" class="line-med" />
+        <line x1="115" y1="60" x2="145" y2="60" class="line-thin" />
+
+        <!-- Electric signal: LIC to LY -->
+        <line x1="145" y1="60" x2="215" y2="60" class="line-thin dashed signal-electric" />
+        <!-- LY-101: electropneumatic converter, field-mounted -->
+        <circle cx="230" cy="60" r="13" class="line-med" />
+
+        <!-- Pneumatic signal: LY down to actuator -->
+        <line x1="230" y1="73" x2="230" y2="112" class="line-thin signal-pneumatic" />
+        <line x1="224" y1="82" x2="234" y2="78" class="line-thin" />
+        <line x1="224" y1="92" x2="234" y2="88" class="line-thin" />
+        <line x1="224" y1="102" x2="234" y2="98" class="line-thin" />
+
+        <!-- Diaphragm actuator -->
+        <path d="M 214 130 A 16 16 0 0 1 246 130 Z" class="line-med" />
+        <line x1="230" y1="130" x2="230" y2="142" class="line-thin" />
+
+        <!-- Control valve body (bowtie) on the process line -->
+        <path d="M 214 142 L 246 142 L 230 157 Z" class="line-med" />
+        <path d="M 214 172 L 246 172 L 230 157 Z" class="line-med" />
+
+        <!-- Process line: supply through valve into vessel -->
+        <line x1="94" y1="157" x2="214" y2="157" class="line-med" />
+        <line x1="246" y1="157" x2="290" y2="157" class="line-med" />
+        <path d="M 290 150 L 300 157 L 290 164" class="line-thin" />
+      </g>
+
+      <!-- Crisp text layer -->
+      <g class="pid-text">
+        <text x="130" y="127" class="label label-center tag">LT</text>
+        <text x="130" y="139" class="label label-center tag">101</text>
+        <text x="130" y="57" class="label label-center tag">LIC</text>
+        <text x="130" y="69" class="label label-center tag">101</text>
+        <text x="230" y="57" class="label label-center tag">LY</text>
+        <text x="230" y="68" class="label label-center tag">101</text>
+        <text x="252" y="147" class="label tag">LV-101</text>
+        <text x="303" y="161" class="label">fuel supply</text>
+        <text x="24" y="52" class="label">Day tank · level control loop</text>
+
+        <!-- Legend -->
+        <line x1="24" y1="216" x2="44" y2="216" class="line-thin dashed" />
+        <text x="50" y="219" class="label">electric signal (4–20 mA)</text>
+        <line x1="24" y1="234" x2="44" y2="234" class="line-thin" />
+        <line x1="28" y1="238" x2="36" y2="230" class="line-thin" />
+        <line x1="35" y1="238" x2="43" y2="230" class="line-thin" />
+        <text x="50" y="237" class="label">pneumatic signal (3–15 psi)</text>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption class="diagram-caption">
+    ISA-5.1 tag letters and signal-line convention: a level loop throttling fuel feed into a
+    day tank — dashed for the electric transmitter signal, hashed for the pneumatic actuator
+    signal, the fragment underneath every generator-set P&ID.
+  </figcaption>
+</figure>
+
+<style>
+  .diagram {
+    margin: 0;
+    padding: 0;
+  }
+
+  .diagram--inline {
+    max-width: 26rem;
+  }
+
+  .diagram-frame {
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-line);
+  }
+
+  .diagram-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---- house stroke system ---- */
+  .line-hair { fill: none; stroke: var(--color-line); stroke-width: 1; }
+  .line-thin { fill: none; stroke: var(--color-ink-muted); stroke-width: 1.25; stroke-linecap: round; }
+  .line-med { fill: none; stroke: var(--color-ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .dashed { stroke-dasharray: 3 4; }
+  .level-line { opacity: 0.7; }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    fill: var(--color-ink-muted);
+  }
+  .label-center { text-anchor: middle; }
+  .tag { fill: var(--color-ink); font-weight: 600; }
+
+  .diagram-caption {
+    margin-top: 0.75rem;
+    max-width: var(--measure, 68ch);
+    font-size: var(--text-small);
+    color: var(--color-ink-muted);
+    line-height: var(--leading-body, 1.6);
+  }
+
+  /* Compact, inline diagrams are static — the mechanism is legible without
+     motion, and scroll animation on a small, in-text figure reads as
+     noise. Reduced-motion parity is automatic: there is nothing animated
+     to disable. */
+</style>
