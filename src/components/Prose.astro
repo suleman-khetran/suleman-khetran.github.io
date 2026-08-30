@@ -2,7 +2,7 @@
 /**
  * Long-form typographic wrapper for resume bullets, project write-ups, and
  * research entries. Consumes only semantic tokens from global.css — never a
- * literal colour — so it re-skins automatically when THEME changes.
+ * literal colour.
  */
 ---
 <div class="prose">
@@ -13,8 +13,8 @@
   .prose {
     color: var(--color-ink);
     font-size: var(--text-body);
-    line-height: var(--leading-body, 1.65);
-    max-width: 65ch;
+    line-height: var(--leading-body, 1.7);
+    max-width: var(--measure, 68ch);
   }
 
   .prose :global(h1),

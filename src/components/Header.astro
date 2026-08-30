@@ -1,4 +1,10 @@
 ---
+/**
+ * Quiet, out of the way. A thin identity mark, a handful of text links, the
+ * search box — nothing here competes with the content underneath it. No
+ * backdrop blur, no shadow, no scroll-triggered state; just a hairline rule
+ * separating it from the page.
+ */
 import SearchBox from './SearchBox.astro';
 
 const links = [
@@ -31,6 +37,6 @@ const path = Astro.url.pathname;
         </li>
       ))}
     </ul>
-    <div class="ml-auto"><SearchBox /></div>
+    <div class="ml-auto"><slot name="search"><SearchBox /></slot></div>
   </nav>
 </header>

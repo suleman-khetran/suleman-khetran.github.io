@@ -1,0 +1,216 @@
+---
+/**
+ * Reference diagram — establishes the house style for every diagram after
+ * it. See src/components/diagrams/README.md for the conventions this file
+ * sets: stroke weights, annotation pattern, the scrub-on-scroll hook, the
+ * caption pattern, and the accessibility pattern.
+ *
+ * Subject: one robotic parking cycle — a car enters on a conveyor, a lift
+ * raises it to the storage level, a turntable rotates it into a bay. This
+ * is the exact sequence commissioned on six robotic installations across
+ * five countries (see content/roles/parkolay.md).
+ */
+---
+<figure class="diagram reveal-on-enter">
+  <div class="diagram-frame">
+    <svg
+      viewBox="0 0 900 460"
+      role="img"
+      aria-labelledby="clt-title clt-desc"
+      class="diagram-svg"
+    >
+      <title id="clt-title">Robotic parking cycle: conveyor, lift, and turntable</title>
+      <desc id="clt-desc">
+        A schematic showing a car entering an automated parking system on a conveyor,
+        being raised by a vertical lift, and rotated by a turntable into a storage bay,
+        with safety scanning at the entry point.
+      </desc>
+
+      <filter id="clt-sketch" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.035" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <g class="clt-linework" filter="url(#clt-sketch)">
+        <!-- Facility frame -->
+        <rect x="24" y="76" width="852" height="344" rx="2" class="line-hair" />
+        <line x1="24" y1="420" x2="876" y2="420" class="line-ground" />
+
+        <!-- Stage 1: conveyor entry -->
+        <g class="stage stage-conveyor">
+          <rect x="52" y="368" width="220" height="18" class="line-med" />
+          {Array.from({ length: 9 }).map((_, i) => (
+            <circle cx={68 + i * 24} cy={377} r="5" class="line-thin roller" />
+          ))}
+          <line x1="30" y1="377" x2="52" y2="377" class="line-thin" marker-end="url(#clt-arrow)" />
+        </g>
+
+        <!-- Safety scanning at entry -->
+        <g class="stage stage-safety">
+          <circle cx="106" cy="300" r="5" class="line-med" />
+          <path d="M 106 305 L 60 368 M 106 305 L 152 368" class="line-thin dashed" />
+        </g>
+
+        <!-- Stage 2: lift shaft -->
+        <g class="stage stage-lift">
+          <line x1="330" y1="136" x2="330" y2="408" class="line-hair dashed" />
+          <line x1="460" y1="136" x2="460" y2="408" class="line-hair dashed" />
+          <rect x="330" y="368" width="130" height="18" class="line-med lift-platform" />
+          <line x1="395" y1="146" x2="395" y2="346" class="line-thin" marker-end="url(#clt-arrow-up)" />
+        </g>
+
+        <!-- Stage 3: turntable + bay -->
+        <g class="stage stage-turntable">
+          <circle cx="620" cy="196" r="72" class="line-med turntable-ring" />
+          <circle cx="620" cy="196" r="4" class="line-med" />
+          <path d="M 600 132 A 22 22 0 1 1 594 150" class="line-thin turntable-sweep" marker-end="url(#clt-arrow)" />
+
+          <rect x="742" y="168" width="120" height="56" class="line-med" />
+          <line x1="742" y1="196" x2="700" y2="196" class="line-thin dashed" />
+        </g>
+
+        <!-- Moving car -->
+        <g class="car-mover">
+          <rect x="-26" y="-13" width="52" height="26" rx="6" class="line-med car-body" />
+          <line x1="-16" y1="-13" x2="-16" y2="13" class="line-thin" />
+          <line x1="16" y1="-13" x2="16" y2="13" class="line-thin" />
+        </g>
+      </g>
+
+      <marker id="clt-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8" class="marker-path" />
+      </marker>
+      <marker id="clt-arrow-up" markerWidth="8" markerHeight="8" refX="4" refY="0" orient="auto">
+        <path d="M0,8 L4,0 L8,8" class="marker-path" />
+      </marker>
+
+      <!-- Annotations: leader lines with technical labels -->
+      <g class="annotations">
+        <g class="callout">
+          <path d="M 162 368 L 162 320 L 210 306" class="leader" />
+          <text x="214" y="302" class="label">Conveyor drive · asynchronous, EtherNet/IP</text>
+        </g>
+        <g class="callout">
+          <path d="M 106 295 L 106 250 L 152 236" class="leader" />
+          <text x="156" y="232" class="label">SICK LMS111 scanner · SIL 2 / PL d</text>
+        </g>
+        <g class="callout">
+          <path d="M 395 240 L 470 240" class="leader" />
+          <text x="474" y="244" class="label">Lift · ballscrew, encoder feedback, ≈18 m/min</text>
+        </g>
+        <g class="callout">
+          <path d="M 620 124 L 620 46" class="leader" />
+          <text x="620" y="36" class="label label-center">Turntable · servo, CANopen DS402</text>
+        </g>
+        <g class="callout">
+          <path d="M 802 168 L 802 46" class="leader" />
+          <text x="802" y="36" class="label label-center">Storage bay</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption class="diagram-caption">
+    One parking cycle, three machines: a conveyor loads the car, a lift raises it to its
+    level, and a turntable rotates it into an empty bay — the sequence behind every
+    robotic installation commissioned on this résumé.
+  </figcaption>
+</figure>
+
+<style>
+  .diagram {
+    margin: 0;
+    padding: 0;
+  }
+
+  .diagram-frame {
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-line);
+  }
+
+  .diagram-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---- house stroke system ---- */
+  .line-hair { fill: none; stroke: var(--color-line); stroke-width: 1; }
+  .line-thin { fill: none; stroke: var(--color-ink-muted); stroke-width: 1.25; stroke-linecap: round; }
+  .line-med { fill: none; stroke: var(--color-ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .line-ground { stroke: var(--color-line); stroke-width: 1.5; }
+  .dashed { stroke-dasharray: 3 4; }
+  .roller { fill: var(--color-surface); }
+  .car-body { fill: var(--color-surface-raised); }
+  .marker-path { fill: none; stroke: var(--color-ink-muted); stroke-width: 1.25; stroke-linejoin: round; }
+
+  .leader {
+    fill: none;
+    stroke: var(--color-ink-muted);
+    stroke-width: 1;
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    fill: var(--color-ink-muted);
+  }
+  .label-left { text-anchor: end; }
+  .label-center { text-anchor: middle; }
+
+  .turntable-sweep { opacity: 0.6; }
+
+  /* ---- the moving car: house convention for a subject that traces a
+         path through a diagram. Positioned with a motion path; the resting
+         (no-animation) transform places it mid-scene, already visible. ---- */
+  .car-mover {
+    offset-path: path("M -20 377 L 300 377 L 300 316 Q 300 196 395 196 Q 500 196 500 196 L 620 196 Q 692 196 692 268 Q 692 336 802 336 L 862 336");
+    offset-rotate: 0deg;
+    offset-distance: 6%;
+  }
+
+  @supports (animation-timeline: view()) {
+    .diagram-frame {
+      view-timeline-name: --clt-scroll;
+      view-timeline-axis: block;
+    }
+
+    @keyframes clt-drive {
+      from { offset-distance: 0%; }
+      to { offset-distance: 100%; }
+    }
+
+    .car-mover {
+      animation: clt-drive linear both;
+      animation-timeline: --clt-scroll;
+      animation-range: entry 0% cover 70%;
+    }
+
+    @keyframes clt-fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .annotations .callout {
+      opacity: 1;
+      animation: clt-fade-in linear both;
+      animation-timeline: --clt-scroll;
+      animation-range: entry 10% cover 45%;
+    }
+  }
+
+  /* No scroll-timeline support and/or reduced motion: the car sits at a
+     representative mid-cycle position (on the turntable) and every
+     annotation is fully visible — a complete, readable diagram either way. */
+  @media (prefers-reduced-motion: reduce) {
+    .car-mover { offset-distance: 6%; animation: none !important; }
+    .annotations .callout { opacity: 1 !important; animation: none !important; }
+  }
+
+  .diagram-caption {
+    margin-top: 0.75rem;
+    max-width: var(--measure, 68ch);
+    font-size: var(--text-small);
+    color: var(--color-ink-muted);
+    line-height: var(--leading-body, 1.6);
+  }
+</style>

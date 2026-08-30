@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 /*
- * Design tokens — two-theme architecture.
+ * Design tokens — light-first, single palette.
  *
- * Theme choice is a BUILD-TIME constant (see src/config.ts: THEME), stamped
- * by src/layouts/Base.astro onto <html data-theme="...">. Nothing here reads
- * or writes that attribute at runtime — it is emitted once, server-side, at
- * build time. The only *runtime* branching left in this file is each theme's
- * own light/dark rendering, driven by `prefers-color-scheme`.
+ * The site is WHITE / light only (see .superpowers/rebuild/BRIEF.md). There
+ * is no build-time theme switch any more: these are the only tokens that
+ * exist, defined once on :root, with a `prefers-color-scheme: dark` block
+ * that keeps the page legible for anyone whose OS forces dark mode — the
+ * design is still light-first and must look deliberate in light mode above
+ * all else.
  *
  * Components must consume ONLY the semantic --color-* / --text-* / --spacing-*
  * custom properties exposed below via @theme. No component may hardcode a
- * hex, rgb, or oklch value — that is what keeps `datasheet` and `controlroom`
- * swappable with a one-line edit to src/config.ts.
+ * hex, rgb, or oklch value.
  *
- * `@theme inline` is required (not plain `@theme`) so Tailwind's generated
+ * `@theme inline` (not plain `@theme`) is required so Tailwind's generated
  * utilities (bg-surface, text-ink, etc.) reference these custom properties
  * indirectly instead of inlining their value at build time — that indirection
- * is what lets the prefers-color-scheme media queries below actually take
+ * is what lets the prefers-color-scheme media query below actually take
  * effect in the browser.
  */
 
@@ -32,73 +32,58 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
 
+  /* Fluid type scale. Body sits at a fixed, comfortable reading size —
+     it does not scale with viewport, only display/heading sizes do. */
   --text-display: clamp(2.5rem, 6vw, 4.5rem);
   --text-h1: clamp(2rem, 4vw, 3rem);
   --text-h2: clamp(1.5rem, 2.5vw, 2rem);
   --text-h3: clamp(1.125rem, 1.5vw, 1.375rem);
-  --text-body: 1rem;
+  --text-body: 1.0625rem;
   --text-small: 0.875rem;
   --text-label: 0.75rem;
 
+  /* Fluid spacing scale, reused by every page section. */
+  --spacing-3xs: 0.25rem;
+  --spacing-2xs: 0.5rem;
+  --spacing-xs: 0.75rem;
+  --spacing-sm: 1rem;
+  --spacing-md: clamp(1.5rem, 3vw, 2rem);
+  --spacing-lg: clamp(2rem, 5vw, 3rem);
+  --spacing-xl: clamp(3rem, 7vw, 5rem);
   --spacing-section: clamp(4rem, 10vw, 8rem);
   --spacing-gutter: clamp(1.25rem, 4vw, 2.5rem);
 }
 
 /* ---------------------------------------------------------------------- *
- * Theme A — datasheet (THE DEFAULT). Precision engineering documentation:
- * warm off-white paper, near-black ink, a single burnt-orange accent.
- * Light-first; dark variant under prefers-color-scheme: dark.
+ * Palette — warm off-white paper, near-black ink, one burnt-orange accent.
+ * An engineer's document, not a consumer app. Light-first.
  * ---------------------------------------------------------------------- */
 
-[data-theme="datasheet"] {
+:root {
   --ink: oklch(0.19 0.017 55);
-  --ink-muted: oklch(0.45 0.023 55);
+  --ink-muted: oklch(0.42 0.023 55);
   --surface: oklch(0.97 0.012 85);
   --surface-raised: oklch(0.995 0.005 85);
   --line: oklch(0.85 0.018 70);
   --accent: oklch(0.52 0.17 40);
 
-  --leading-body: 1.65;
+  /* Comfortable reading rhythm: generous line-height, a measure that stays
+     inside ~65-75 characters via `--measure` below, restrained tracking on
+     mono labels. */
+  --leading-body: 1.7;
+  --leading-heading: 1.15;
   --tracking-label: 0.06em;
+  --measure: 68ch;
 }
 
 @media (prefers-color-scheme: dark) {
-  [data-theme="datasheet"] {
+  :root {
     --ink: oklch(0.94 0.012 80);
-    --ink-muted: oklch(0.7 0.02 65);
+    --ink-muted: oklch(0.72 0.02 65);
     --surface: oklch(0.17 0.014 55);
     --surface-raised: oklch(0.225 0.015 55);
     --line: oklch(0.34 0.02 60);
-    --accent: oklch(0.7 0.15 45);
-  }
-}
-
-/* ---------------------------------------------------------------------- *
- * Theme B — controlroom (alternate). Dark HMI screen: deep slate ground,
- * high-contrast type, a signal-cyan accent. Dark-first; light variant
- * under prefers-color-scheme: light.
- * ---------------------------------------------------------------------- */
-
-[data-theme="controlroom"] {
-  --ink: oklch(0.95 0.008 240);
-  --ink-muted: oklch(0.68 0.02 235);
-  --surface: oklch(0.15 0.018 250);
-  --surface-raised: oklch(0.205 0.02 250);
-  --line: oklch(0.32 0.035 210);
-  --accent: oklch(0.78 0.13 200);
-
-  --leading-body: 1.5;
-  --tracking-label: 0.08em;
-}
-
-@media (prefers-color-scheme: light) {
-  [data-theme="controlroom"] {
-    --ink: oklch(0.19 0.02 245);
-    --ink-muted: oklch(0.46 0.025 240);
-    --surface: oklch(0.96 0.008 240);
-    --surface-raised: oklch(0.99 0.004 240);
-    --line: oklch(0.84 0.02 235);
-    --accent: oklch(0.46 0.13 200);
+    --accent: oklch(0.72 0.15 45);
   }
 }
 
@@ -115,13 +100,26 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  color-scheme: light dark;
 }
 
 body {
   margin: 0;
-  line-height: var(--leading-body, 1.6);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
   font-feature-settings: "tnum" 1, "lnum" 1;
   font-variant-numeric: tabular-nums lining-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  line-height: var(--leading-heading);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -150,5 +148,6 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+    animation-timeline: none !important;
   }
 }
