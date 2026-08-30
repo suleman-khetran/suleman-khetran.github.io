@@ -1,0 +1,107 @@
+---
+/**
+ * A project entry rendered as a spec card: index, title, summary, the
+ * outcome called out like a measured result, and a tech tag rail.
+ */
+interface Props {
+  index: number;
+  title: string;
+  summary: string;
+  outcome: string;
+  tech: string[];
+  href: string;
+  period: string;
+}
+const { index, title, summary, outcome, tech, href, period } = Astro.props;
+---
+<a href={href} class="project-card">
+  <div class="project-top">
+    <span class="project-index">{String(index).padStart(2, '0')}</span>
+    <span class="project-period">{period}</span>
+  </div>
+  <h3 class="project-title">{title}</h3>
+  <p class="project-summary">{summary}</p>
+  <p class="project-outcome"><span class="project-outcome-label">Result</span> {outcome}</p>
+  <ul class="project-tech">
+    {tech.slice(0, 5).map((t) => <li>{t}</li>)}
+    {tech.length > 5 && <li class="project-tech-more">+{tech.length - 5}</li>}
+  </ul>
+</a>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.75rem;
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-line);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .project-card:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project-card:hover { transform: none; }
+  }
+
+  .project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label, 0.06em);
+    color: var(--color-ink-muted);
+  }
+  .project-index { color: var(--color-accent); }
+
+  .project-title {
+    margin-top: 0.9rem;
+    font-size: var(--text-h3);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .project-summary {
+    margin-top: 0.6rem;
+    color: var(--color-ink-muted);
+    line-height: var(--leading-body, 1.6);
+    flex: 1;
+  }
+
+  .project-outcome {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+    font-size: var(--text-small);
+  }
+  .project-outcome-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label, 0.06em);
+    color: var(--color-accent);
+    margin-right: 0.5em;
+  }
+
+  .project-tech {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0;
+  }
+  .project-tech li {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    padding: 0.2em 0.5em;
+    border: 1px solid var(--color-line);
+    color: var(--color-ink-muted);
+  }
+  .project-tech-more { color: var(--color-accent); }
+</style>
