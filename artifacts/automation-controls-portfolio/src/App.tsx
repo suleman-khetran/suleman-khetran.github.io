@@ -52,6 +52,8 @@ const navItems: { id: SectionId; label: string }[] = [
 const systemsDelivered = [
   {
     id: 'parkule',
+    photo: '{BASE}systems/parkule.webp',
+    photoAlt: 'Cutaway render of a Parkule fully automated parking tower, showing the entry room, lift shaft and stacked bays',
     name: 'Parkule',
     kind: 'Fully automated car parking system',
     summary: 'A tower that moves the car with lifts and shuttles — no ramps, no driving lanes, no driver inside the structure.',
@@ -67,6 +69,8 @@ const systemsDelivered = [
   },
   {
     id: 'parkonfor',
+    photo: '{BASE}systems/parkonfor.webp',
+    photoAlt: 'Cutaway render of a Parkonfor 111 PT pit system, showing the pass-through sliding bridge over the shallow pit',
     name: 'Parkonfor 111 PT',
     kind: 'Semi-automatic hydraulic pit system',
     summary: 'A three-level hydraulic stacker that reaches its rear row with a sliding bridge, so the pit only needs to be 25 cm deep instead of fully excavated.',
@@ -83,6 +87,8 @@ const systemsDelivered = [
   },
   {
     id: 'parkmatrix',
+    photo: '{BASE}systems/parkmatrix.webp',
+    photoAlt: 'Render of the ParkMatrix self-driven pallet matrix, with pallets carrying cars across a grid',
     name: 'ParkMatrix',
     kind: 'Self-driven stackable pallet system',
     summary: 'A puzzle grid of self-driven pallets that stack and route cars around fixed structural columns, instead of needing a column-free bay.',
@@ -475,9 +481,9 @@ function Home() {
               ['09', 'hydraulic stackers'],
               ['11', 'person site team led'],
             ].map(([value, label], index) => (
-              <div key={label} className={`px-5 py-6 sm:px-8 lg:px-10 ${index === 3 ? 'col-span-2 sm:col-span-1' : ''}`} data-testid={`stat-${index}`}>
-                <strong className="font-display text-4xl tracking-[-.06em] text-[hsl(var(--foreground))]">{value}</strong>
-                <span className="mt-1 block max-w-[100px] font-mono-ui text-[9px] uppercase leading-4 tracking-[.12em] text-slate-500">{label}</span>
+              <div key={label} className={`px-5 py-9 sm:px-8 lg:px-10 lg:py-11 ${index === 3 ? 'col-span-2 sm:col-span-1' : ''}`} data-testid={`stat-${index}`}>
+                <strong className="block font-display text-6xl leading-none tracking-[-.06em] text-[hsl(var(--foreground))] lg:text-7xl">{value}</strong>
+                <span className="mt-3 block max-w-[160px] font-mono-ui text-[11px] uppercase leading-5 tracking-[.14em] text-slate-600">{label}</span>
               </div>
             ))}
           </div>
@@ -575,8 +581,23 @@ function Home() {
                         Official product page <ArrowUpRight size={14} />
                       </a>
                     </div>
-                    <div className="flex items-center border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-4 sm:p-6">
-                      <Diagram />
+                    <div className="flex flex-col gap-5">
+                      <figure className="m-0 overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--background))]">
+                        <img
+                          src={system.photo.replace('{BASE}', import.meta.env.BASE_URL)}
+                          alt={system.photoAlt}
+                          loading="lazy"
+                          decoding="async"
+                          className="block h-auto w-full"
+                          data-testid={`photo-${system.id}`}
+                        />
+                        <figcaption className="border-t border-[hsl(var(--border))] px-4 py-2 font-mono-ui text-[10px] uppercase tracking-[.12em] text-slate-500">
+                          Manufacturer render · used with permission
+                        </figcaption>
+                      </figure>
+                      <div className="flex items-center border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-4 sm:p-6">
+                        <Diagram />
+                      </div>
                     </div>
                   </article>
                 </Reveal>
