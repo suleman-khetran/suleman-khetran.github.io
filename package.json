@@ -1,33 +1,19 @@
 {
-  "name": "suleman-khetran-site",
-  "type": "module",
-  "private": true,
-  "packageManager": "pnpm@9.15.9",
-  "engines": {
-    "node": ">=20.19.0"
-  },
+  "name": "workspace",
+  "version": "0.0.0",
+  "license": "MIT",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build && pnpm run postbuild",
-    "postbuild": "pagefind --site dist && node scripts/build-og.mjs && node scripts/build-pdf.mjs && node scripts/export-markdown.mjs && node scripts/assert-ats.mjs",
-    "build:draft": "DRAFT=1 astro build",
-    "preview": "astro preview",
-    "test": "vitest run",
-    "check": "astro check"
+    "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
+    "build": "pnpm run typecheck && pnpm -r --if-present run build",
+    "typecheck:libs": "tsc --build",
+    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
   },
+  "private": true,
   "dependencies": {
-    "astro": "^5.0.0"
+    "@replit/connectors-sdk": "^0.4.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@astrojs/sitemap": "^3.2.0",
-    "@tailwindcss/vite": "^4.0.0",
-    "pagefind": "^1.2.0",
-    "pdf-parse": "^1.1.1",
-    "tailwindcss": "^4.0.0",
-    "typescript": "^5.6.0",
-    "vitest": "^2.1.0",
-    "yaml": "^2.6.0",
-    "zod": "^3.23.0"
+    "prettier": "^3.9.6",
+    "typescript": "~5.9.3"
   }
 }
