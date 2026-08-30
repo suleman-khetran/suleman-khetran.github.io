@@ -1,0 +1,172 @@
+---
+/**
+ * CareerLadder — reuses the GitRanks "tier ladder" mechanic, but for the
+ * one thing it is actually true and verifiable for: real job-title
+ * progression, not self-rated skill proficiency (see BRIEF.md — skill
+ * bars/stars/percentages are explicitly forbidden).
+ *
+ * Three real rungs, oldest at the bottom, current position on top and
+ * visually emphasised:
+ *   1. Assistant Electrical Engineer — Pakistan Railways (2016–2018)
+ *   2. Electronic Engineer — Parkolay (Feb 2021 – Mar 2022)
+ *   3. Electrical Automation Engineer — Parkolay (Mar 2022 – Present)
+ *
+ * Rungs 2→3 are the same employer, so a "Promoted" marker sits between
+ * them to make that step up explicit rather than reading as a lateral
+ * move to a new job.
+ *
+ * All company names / titles / dates come straight from
+ * content/roles/pakistan-railways.md and content/roles/parkolay.md via
+ * formatRange() — nothing here is invented.
+ */
+import { formatRange } from '../../lib/dates';
+import type { ResumeModel } from '../../lib/resume';
+
+interface Props { model: ResumeModel }
+const { model } = Astro.props;
+
+const railways = model.roles.find((r) => r.company === 'Pakistan Railways');
+const parkolay = model.roles.find((r) => r.company === 'Parkolay');
+
+const railwaysTitle = railways?.titles[0];
+// Parkolay titles are sorted latest-first by buildResumeModel.
+const automationTitle = parkolay?.titles[0];
+const electronicTitle = parkolay?.titles[1];
+
+const forceMonth = (parkolay?.titles.length ?? 0) > 1;
+
+const rungs = [
+  railwaysTitle && railways
+    ? {
+        title: railwaysTitle.name,
+        company: railways.company,
+        location: railways.location,
+        range: formatRange(railwaysTitle.start, railwaysTitle.end),
+        current: false,
+      }
+    : null,
+  electronicTitle && parkolay
+    ? {
+        title: electronicTitle.name,
+        company: parkolay.company,
+        location: parkolay.location,
+        range: formatRange(electronicTitle.start, electronicTitle.end, { forceMonth }),
+        current: false,
+      }
+    : null,
+  automationTitle && parkolay
+    ? {
+        title: automationTitle.name,
+        company: parkolay.company,
+        location: parkolay.location,
+        range: formatRange(automationTitle.start, automationTitle.end, { forceMonth }),
+        current: true,
+      }
+    : null,
+].filter((r): r is NonNullable<typeof r> => r !== null);
+---
+<ol class="ladder" aria-label="Career progression">
+  {rungs.map((rung, i) => (
+    <li class:list={['rung', { 'rung--current': rung.current }]}>
+      {i > 0 && rung.company === rungs[i - 1].company && (
+        <p class="promotion" aria-hidden="true">&uarr; Promoted</p>
+      )}
+      <div class="rung-node" aria-hidden="true"></div>
+      <div class="rung-body">
+        <p class="rung-range">{rung.range}</p>
+        <h3 class="rung-title">{rung.title}</h3>
+        <p class="rung-company">{rung.company} &middot; {rung.location}</p>
+        {rung.current && <p class="rung-badge">Current position</p>}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .ladder {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0;
+  }
+
+  .rung {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.25rem 1.25rem 0.25rem;
+    border-left: 2px solid var(--color-line);
+    margin-left: 0.5rem;
+  }
+
+  .rung-node {
+    flex: none;
+    width: 11px;
+    height: 11px;
+    margin-top: 0.4rem;
+    margin-left: -7px;
+    border-radius: 50%;
+    background: var(--color-surface);
+    border: 2px solid var(--color-ink-muted);
+  }
+
+  .rung--current .rung-node {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+  .rung--current {
+    border-left-color: var(--color-accent);
+  }
+
+  .rung-body { flex: 1; min-width: 0; }
+
+  .rung-range {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label, 0.06em);
+    color: var(--color-ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rung-title {
+    margin: 0.3rem 0 0;
+    font-size: var(--text-h3);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .rung--current .rung-title { color: var(--color-accent); }
+
+  .rung-company {
+    margin: 0.25rem 0 0;
+    font-size: var(--text-small);
+    color: var(--color-ink-muted);
+  }
+
+  .rung-badge {
+    display: inline-block;
+    margin: 0.6rem 0 0;
+    padding: 0.15em 0.6em;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label, 0.06em);
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+  }
+
+  .promotion {
+    position: absolute;
+    top: -1.35rem;
+    left: 1.75rem;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label, 0.06em);
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+</style>

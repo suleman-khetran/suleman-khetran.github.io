@@ -1,0 +1,175 @@
+---
+/**
+ * CareerTimeline — a dense, year-grouped chronological list of every role
+ * and every degree, so the whole career reads in one scan rather than
+ * requiring a visitor to piece dates together across separate sections.
+ *
+ * Every date comes from content/roles/*.md and content/education.yaml via
+ * formatRange(). A role with more than one title (only Parkolay has one)
+ * passes { forceMonth: true } for BOTH of its titles so the promotion
+ * boundary between them reads in the same month/year format on both rows
+ * instead of one collapsing to a bare year.
+ */
+import { formatRange } from '../../lib/dates';
+import type { ResumeModel } from '../../lib/resume';
+
+interface Props { model: ResumeModel }
+const { model } = Astro.props;
+
+type Entry = {
+  year: number;
+  kind: 'role' | 'research' | 'education';
+  heading: string;
+  sub: string;
+  range: string;
+  startIso: string;
+};
+
+const entries: Entry[] = [];
+
+for (const role of [...model.roles, ...model.researchRoles]) {
+  const forceMonth = role.titles.length > 1;
+  for (const title of role.titles) {
+    entries.push({
+      year: Number(title.start.slice(0, 4)),
+      kind: model.roles.includes(role) ? 'role' : 'research',
+      heading: title.name,
+      sub: `${role.company} · ${role.location}`,
+      range: formatRange(title.start, title.end, { forceMonth }),
+      startIso: title.start,
+    });
+  }
+}
+
+for (const edu of model.education) {
+  entries.push({
+    year: Number(edu.start.slice(0, 4)),
+    kind: 'education',
+    heading: edu.degree,
+    sub: edu.institution,
+    range: formatRange(edu.start, edu.end),
+    startIso: edu.start,
+  });
+}
+
+entries.sort((a, b) => b.startIso.localeCompare(a.startIso));
+
+const byYear = new Map<number, Entry[]>();
+for (const entry of entries) {
+  const list = byYear.get(entry.year) ?? [];
+  list.push(entry);
+  byYear.set(entry.year, list);
+}
+const years = [...byYear.keys()].sort((a, b) => b - a);
+
+const kindLabel: Record<Entry['kind'], string> = {
+  role: 'Role',
+  research: 'Research',
+  education: 'Education',
+};
+---
+<div class="timeline">
+  {years.map((year) => (
+    <div class="timeline-year">
+      <div class="year-marker">
+        <span class="year-number">{year}</span>
+      </div>
+      <ul class="year-entries">
+        {byYear.get(year)!.map((entry) => (
+          <li class="entry">
+            <span class="entry-kind">{kindLabel[entry.kind]}</span>
+            <span class="entry-heading">{entry.heading}</span>
+            <span class="entry-sub">{entry.sub}</span>
+            <span class="entry-range">{entry.range}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
+
+<style>
+  .timeline {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .timeline-year {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1rem 1.25rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .year-marker {
+    display: flex;
+    align-items: flex-start;
+  }
+  .year-number {
+    font-family: var(--font-mono);
+    font-size: var(--text-h3);
+    font-weight: 700;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .year-entries {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    column-gap: 0.6rem;
+    row-gap: 0.15rem;
+    align-items: baseline;
+  }
+
+  .entry-kind {
+    grid-column: 1;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label, 0.06em);
+    color: var(--color-ink-muted);
+    border: 1px solid var(--color-line);
+    padding: 0.05em 0.4em;
+  }
+
+  .entry-heading {
+    grid-column: 2;
+    font-weight: 600;
+  }
+
+  .entry-range {
+    grid-column: 3;
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    color: var(--color-ink-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .entry-sub {
+    grid-column: 2 / span 2;
+    font-size: var(--text-small);
+    color: var(--color-ink-muted);
+  }
+
+  @media (max-width: 480px) {
+    .timeline-year {
+      grid-template-columns: 1fr;
+    }
+    .entry {
+      grid-template-columns: auto 1fr;
+    }
+    .entry-range { grid-column: 2; }
+    .entry-sub { grid-column: 1 / -1; }
+  }
+</style>
