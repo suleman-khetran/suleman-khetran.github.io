@@ -1,0 +1,225 @@
+---
+/**
+ * The one route in this project permitted to ship client-side JavaScript.
+ *
+ * Renders a COMPLETE static index (every current, searchable skill grouped,
+ * all projects, and links to Experience/Research/Resume) so a crawler or a
+ * no-JS visitor reaches every page in the site through this one. Pagefind
+ * then progressively enhances on top of that static index and hides it —
+ * if the dynamic import fails (normal in `astro dev`, since the Pagefind
+ * index is only produced by the `postbuild` step after `astro build`), the
+ * static index simply stays visible.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { buildResumeModel } from '../../lib/resume';
+
+const model = await buildResumeModel();
+const skills = (await getCollection('skills')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base
+  title={`Search — ${model.profile.name}`}
+  description="Search skills, roles, and engineering projects."
+>
+  <Header slot="header" />
+
+  <header class="page-header">
+    <div class="page-header-inner">
+      <p class="eyebrow">Site search</p>
+      <h1 class="page-title">Search</h1>
+      <p class="page-lede">
+        Skills, roles, and projects, indexed. Type below — or browse the full list.
+      </p>
+    </div>
+  </header>
+
+  <section class="search-section">
+    <div class="search-inner">
+      <div id="pagefind"></div>
+
+      <noscript>
+        <p class="js-note">Interactive search needs JavaScript. The full index is below.</p>
+      </noscript>
+
+      <section id="static-index">
+        <h2 class="index-heading">Skills</h2>
+        {skills.map((group) => {
+          const current = group.data.items.filter((i) => i.status === 'current');
+          if (current.length === 0) return null;
+          return (
+            <div class="skill-group">
+              <h3 class="skill-group-name">{group.data.group}</h3>
+              <ul class="skill-list">
+                {current.map((item) => (
+                  <li class="skill-chip">{item.name}</li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+
+        <h2 class="index-heading index-heading--spaced">Projects</h2>
+        <ul class="link-list">
+          {projects.map((p) => (
+            <li><a href={`/projects/${p.id}/`}>{p.data.title}</a></li>
+          ))}
+        </ul>
+
+        <h2 class="index-heading index-heading--spaced">Pages</h2>
+        <ul class="link-list">
+          <li><a href="/experience/">Experience</a></li>
+          <li><a href="/research/">Research and education</a></li>
+          <li><a href="/resume/">Resume</a></li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Base>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline>
+  // `is:inline` keeps this OUT of Astro/Vite's build-time module graph.
+  // The Pagefind bundle it dynamically imports is written by
+  // `pagefind --site dist` in the `postbuild` step, which runs AFTER
+  // `astro build` — so it does not exist yet when Vite/Rollup bundles the
+  // site, and a processed script would fail to resolve the import at
+  // build time. As plain inline JS, the import is only ever resolved by
+  // the browser, at request time, against the built `dist/pagefind/`.
+  const params = new URLSearchParams(window.location.search);
+
+  async function boot() {
+    const { PagefindUI } = await import('/pagefind/pagefind-ui.js');
+    new PagefindUI({ element: '#pagefind', showSubResults: true, showImages: false });
+
+    const query = params.get('q');
+    if (query) {
+      const input = document.querySelector('#pagefind input');
+      if (input instanceof HTMLInputElement) {
+        input.value = query;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+
+    document.getElementById('static-index')?.setAttribute('hidden', '');
+  }
+
+  boot().catch(() => {
+    // Pagefind's assets don't exist yet (e.g. `astro dev` before a build) —
+    // leave the static index visible rather than showing a blank #pagefind.
+  });
+</script>
+
+<style>
+  .page-header {
+    padding-block: clamp(3rem, 8vw, 6rem) 0;
+  }
+  .page-header-inner {
+    max-width: 48rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    letter-spacing: var(--tracking-label, 0.06em);
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .page-title {
+    margin-top: 0.5rem;
+    font-size: var(--text-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .page-lede {
+    margin-top: 1rem;
+    max-width: 52ch;
+    font-size: var(--text-h3);
+    color: var(--color-ink-muted);
+  }
+
+  .search-section {
+    padding-block: clamp(2rem, 6vw, var(--spacing-section));
+  }
+  .search-inner {
+    max-width: 48rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .js-note {
+    margin-top: 1.5rem;
+    color: var(--color-ink-muted);
+  }
+
+  #static-index {
+    margin-top: 2rem;
+  }
+  .index-heading {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: var(--tracking-label, 0.06em);
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+  .index-heading--spaced {
+    margin-top: 2.5rem;
+  }
+  .skill-group {
+    margin-top: 1.25rem;
+  }
+  .skill-group-name {
+    font-size: var(--text-small);
+    color: var(--color-ink-muted);
+  }
+  .skill-list {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+  }
+  .skill-chip {
+    border: 1px solid var(--color-line);
+    padding: 0.25rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+  }
+  .link-list {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+  }
+  .link-list a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .link-list a:hover {
+    color: var(--color-accent);
+  }
+
+  /* Map Pagefind's own CSS variables onto this site's semantic tokens so
+     the search UI reads as part of the site, not a pasted-in widget. The
+     #pagefind ID selector out-specifies Pagefind's own `:root` rule
+     regardless of stylesheet load order. */
+  #pagefind {
+    --pagefind-ui-primary: var(--color-accent);
+    --pagefind-ui-text: var(--color-ink);
+    --pagefind-ui-background: var(--color-surface);
+    --pagefind-ui-border: var(--color-line);
+    --pagefind-ui-tag: var(--color-surface-raised);
+    --pagefind-ui-border-radius: 2px;
+    --pagefind-ui-image-border-radius: 2px;
+    --pagefind-ui-font: var(--font-sans);
+  }
+</style>

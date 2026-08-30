@@ -1,4 +1,6 @@
 ---
+import SearchBox from './SearchBox.astro';
+
 const links = [
   { href: '/experience/', label: 'Experience' },
   { href: '/projects/', label: 'Projects' },
@@ -29,6 +31,6 @@ const path = Astro.url.pathname;
         </li>
       ))}
     </ul>
-    <div class="ml-auto"><slot name="search" /></div>
+    <div class="ml-auto"><SearchBox /></div>
   </nav>
 </header>
