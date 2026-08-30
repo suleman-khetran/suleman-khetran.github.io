@@ -22,7 +22,10 @@ ${model.profile.workAuthorization}
 ${model.roles
   .map((role) =>
     role.titles
-      .map((t) => `- ${t.name}, ${role.company}, ${role.location} (${formatRange(t.start, t.end)})`)
+      .map(
+        (t) =>
+          `- ${t.name}, ${role.company}, ${role.location} (${formatRange(t.start, t.end, { forceMonth: role.titles.length > 1 })})`,
+      )
       .join('\n'),
   )
   .join('\n')}

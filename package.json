@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && pnpm run postbuild",
-    "postbuild": "pagefind --site dist && node scripts/build-pdf.mjs && node scripts/export-markdown.mjs && node scripts/assert-ats.mjs",
+    "postbuild": "pagefind --site dist && node scripts/build-og.mjs && node scripts/build-pdf.mjs && node scripts/export-markdown.mjs && node scripts/assert-ats.mjs",
     "build:draft": "DRAFT=1 astro build",
     "preview": "astro preview",
     "test": "vitest run",

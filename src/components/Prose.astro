@@ -95,7 +95,16 @@
     padding: 0.1em 0.35em;
   }
 
+  /* Wide preformatted content (code blocks, wide tables) scrolls inside
+     its own container rather than pushing the page body wider than the
+     viewport — the first place this would bite is a phone. */
+  .prose :global(pre) {
+    overflow-x: auto;
+  }
+
   .prose :global(table) {
+    display: block;
+    overflow-x: auto;
     width: 100%;
     border-collapse: collapse;
     margin: 1.5em 0;

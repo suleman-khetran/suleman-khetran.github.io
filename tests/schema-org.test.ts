@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildPersonGraph } from '../src/lib/schema-org';
+import { buildPersonGraph, toIsoYearMonth } from '../src/lib/schema-org';
 import type { ResumeModel } from '../src/lib/resume';
 
 const model: ResumeModel = {
@@ -50,5 +50,23 @@ describe('buildPersonGraph', () => {
 
   it('never emits a street address', () => {
     expect(JSON.stringify(graph)).not.toContain('streetAddress');
+  });
+
+  it('emits an ISO 8601 datePublished for a parseable "Month YYYY" date', () => {
+    const article = graph['@graph'].find((n: any) => n['@type'] === 'ScholarlyArticle');
+    expect(article.datePublished).toBe('2021-12');
+  });
+});
+
+describe('toIsoYearMonth', () => {
+  it('converts a "Month YYYY" string to "YYYY-MM"', () => {
+    expect(toIsoYearMonth('December 2021')).toBe('2021-12');
+    expect(toIsoYearMonth('May 2018')).toBe('2018-05');
+  });
+
+  it('returns undefined for an unparseable input rather than an invalid value', () => {
+    expect(toIsoYearMonth('sometime in 2018')).toBeUndefined();
+    expect(toIsoYearMonth('2018')).toBeUndefined();
+    expect(toIsoYearMonth('')).toBeUndefined();
   });
 });
