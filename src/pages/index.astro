@@ -1,7 +1,33 @@
 ---
-import '../styles/global.css';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Prose from '../components/Prose.astro';
 ---
-<html lang="en">
-  <head><meta charset="utf-8" /><title>Muhammad Suleman Khetran</title></head>
-  <body><h1 class="text-2xl">Scaffold</h1></body>
-</html>
+<Base
+  title="Muhammad Suleman Khetran"
+  description="Portfolio and resume of Muhammad Suleman Khetran."
+>
+  <Header slot="header" />
+  <div class="mx-auto max-w-5xl px-[var(--spacing-gutter)] py-[var(--spacing-section)]">
+    <p class="font-mono text-label uppercase tracking-[var(--tracking-label)] text-accent">Task 6 — design system preview</p>
+    <h1 class="mt-4 text-display font-semibold text-ink">Muhammad Suleman Khetran</h1>
+    <p class="mt-4 max-w-[60ch] text-ink-muted">
+      Scaffold page for verifying the design system. This will be replaced by the
+      real homepage in a later task.
+    </p>
+
+    <Prose>
+      <h2>Sample typographic block</h2>
+      <p>
+        This paragraph exercises the <strong>Prose</strong> component: body copy,
+        <a href="/">a link</a>, and inline <code>code</code>.
+      </p>
+      <ul>
+        <li>Reduced <span class="tabular">2019–2023</span> to a single hairline rule.</li>
+        <li>Shipped <span class="tabular">12</span> production releases.</li>
+      </ul>
+    </Prose>
+  </div>
+  <Footer slot="footer" />
+</Base>
