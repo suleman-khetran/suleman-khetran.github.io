@@ -1,0 +1,295 @@
+---
+/**
+ * See src/components/diagrams/README.md for the house style this follows
+ * (stroke system, hand-drawn filter, annotation/leader-line pattern, the
+ * scrub-on-scroll hook, caption and accessibility patterns).
+ *
+ * Subject: the functional safety chain on an automated parking installation
+ * (see content/roles/parkolay.md — "Integrated SICK safety controllers,
+ * SICK LMS111 LiDAR scanners... across 6 robotic installations").
+ *
+ * Sequence drawn: a SICK LMS111 safety laser scanner projects two
+ * configured zones — a larger warning field and a tighter protective field
+ * nested inside it. A vehicle entering the protective field is detected;
+ * the safety controller evaluates the field state and issues a Safe Torque
+ * Off (STO) command to the drive, which removes torque and the axis
+ * decelerates to standstill.
+ *
+ * Rating: labelled SIL 2 / PL d — the owner's original note said "SIL 5",
+ * which is not a real IEC 61508/61511 level (SIL only runs 1-4); this is
+ * the corrected, realistic rating for a scanner-guarded parking entry (see
+ * .superpowers/rebuild/BRIEF.md, "Correction applied"). SIL 5 must not
+ * appear anywhere in this file.
+ */
+---
+<figure class="diagram reveal-on-enter">
+  <div class="diagram-frame">
+    <svg
+      viewBox="0 0 960 460"
+      role="img"
+      aria-labelledby="sfy-title sfy-desc"
+      class="diagram-svg"
+    >
+      <title id="sfy-title">Functional safety chain: LiDAR scan field to Safe Torque Off</title>
+      <desc id="sfy-desc">
+        A schematic of the safety chain on an automated parking entry. A SICK LMS111 laser
+        scanner projects a wide warning field and a tighter protective field nested inside it.
+        When a vehicle enters the protective field, the scanner reports the breach to a SICK
+        safety controller, rated SIL 2 / PL d, which issues a Safe Torque Off command to the
+        drive; the drive removes torque and the axis decelerates to a standstill.
+      </desc>
+
+      <filter id="sfy-sketch" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.035" numOctaves="2" seed="19" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <marker id="sfy-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8" class="marker-path" />
+      </marker>
+
+      <g class="sfy-linework" filter="url(#sfy-sketch)">
+        <!-- Facility frame + floor -->
+        <rect x="24" y="40" width="912" height="380" rx="2" class="line-hair" />
+        <line x1="24" y1="420" x2="936" y2="420" class="line-ground" />
+
+        <!-- Warning field (outer, wider) -->
+        <path d="M 240 90 L 90 400 Q 240 440 370 400 Z" class="line-thin dashed field-warning" />
+
+        <!-- Protective field (inner, tighter) -->
+        <path d="M 240 90 L 170 380 Q 240 410 300 380 Z" class="line-med dashed-tight field-protective" />
+
+        <!-- Scanner housing -->
+        <rect x="222" y="66" width="36" height="20" rx="2" class="line-med" />
+        <circle cx="240" cy="90" r="4" class="line-med" />
+
+        <!-- Floor lane -->
+        <line x1="-30" y1="380" x2="400" y2="380" class="line-hair" />
+
+        <!-- Vehicle -->
+        <g class="car-mover">
+          <rect x="-26" y="-13" width="52" height="26" rx="6" class="line-med car-body" />
+          <line x1="-16" y1="-13" x2="-16" y2="13" class="line-thin" />
+          <line x1="16" y1="-13" x2="16" y2="13" class="line-thin" />
+        </g>
+
+        <!-- Signal chain: scanner -> safety controller -> drive -> axis -->
+        <line x1="240" y1="90" x2="490" y2="182" class="line-thin dashed" marker-end="url(#sfy-arrow)" />
+        <rect x="490" y="150" width="150" height="64" rx="2" class="line-med" />
+        <line x1="640" y1="182" x2="700" y2="182" class="line-thin dashed" marker-end="url(#sfy-arrow)" />
+        <rect x="700" y="150" width="120" height="64" rx="2" class="line-med" />
+        <line x1="790" y1="214" x2="866" y2="246" class="line-thin dashed" marker-end="url(#sfy-arrow)" />
+
+        <!-- Axis / motor -->
+        <circle cx="882" cy="288" r="44" class="line-med" />
+        <line x1="882" y1="288" x2="882" y2="250" class="line-thin" />
+
+        <!-- Rotation indicator: spinning before the stop lands -->
+        <g class="rotation-indicator">
+          <path d="M 854 262 A 32 32 0 0 1 882 246" class="line-thin" marker-end="url(#sfy-arrow)" />
+          <path d="M 910 314 A 32 32 0 0 1 882 330" class="line-thin" marker-end="url(#sfy-arrow)" />
+        </g>
+
+        <!-- Stop indicator: appears once STO lands -->
+        <rect x="874" y="280" width="16" height="16" class="line-med stop-badge" />
+
+        <!-- Signal pulse riding the causal chain -->
+        <circle r="4" class="line-med signal-pulse" />
+      </g>
+
+      <!-- Annotations: leader lines + technical labels -->
+      <g class="annotations">
+        <g class="callout">
+          <path d="M 240 62 L 240 30" class="leader" />
+          <text x="240" y="20" class="label label-center">SICK LMS111 · LiDAR safety scanner</text>
+        </g>
+        <g class="callout">
+          <path d="M 320 260 L 400 240" class="leader" />
+          <text x="404" y="236" class="label">Warning field · reduced-speed zone</text>
+        </g>
+        <g class="callout">
+          <path d="M 258 320 L 340 340" class="leader" />
+          <text x="344" y="344" class="label">Protective field · SIL 2 / PL d</text>
+        </g>
+        <g class="callout">
+          <path d="M 235 367 L 235 320 L 300 300" class="leader" />
+          <text x="304" y="296" class="label">Vehicle breaches protective field</text>
+        </g>
+        <g class="callout">
+          <path d="M 565 150 L 565 116" class="leader" />
+          <text x="565" y="106" class="label label-center">Safety controller</text>
+        </g>
+        <g class="callout">
+          <path d="M 670 182 L 670 210" class="leader" />
+          <text x="670" y="224" class="label label-center">STO command</text>
+        </g>
+        <g class="callout">
+          <path d="M 760 150 L 760 116" class="leader" />
+          <text x="760" y="106" class="label label-center">Drive · STO input</text>
+        </g>
+        <g class="callout">
+          <path d="M 882 332 L 882 388 L 830 404" class="leader" />
+          <text x="826" y="416" class="label label-right">Axis decelerates to standstill</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption class="diagram-caption">
+    A LiDAR scanner watches a warning and a tighter protective field at the entry point; the
+    instant a vehicle breaches the protective field, the safety controller commands the drive
+    to a Safe Torque Off and the axis stops — the layer that lets a robotic parking system
+    share space with people.
+  </figcaption>
+</figure>
+
+<style>
+  .diagram {
+    margin: 0;
+    padding: 0;
+  }
+
+  .diagram-frame {
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-line);
+  }
+
+  .diagram-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---- house stroke system ---- */
+  .line-hair { fill: none; stroke: var(--color-line); stroke-width: 1; }
+  .line-thin { fill: none; stroke: var(--color-ink-muted); stroke-width: 1.25; stroke-linecap: round; }
+  .line-med { fill: none; stroke: var(--color-ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .line-ground { stroke: var(--color-line); stroke-width: 1.5; }
+  .dashed { stroke-dasharray: 3 4; }
+  .dashed-tight { stroke-dasharray: 1.5 3; }
+  .marker-path { fill: none; stroke: var(--color-ink-muted); stroke-width: 1.25; stroke-linejoin: round; }
+
+  .field-warning { fill: none; }
+  .field-protective { fill: none; }
+
+  .car-body { fill: var(--color-surface-raised); }
+  .stop-badge { fill: var(--color-surface-raised); }
+  .signal-pulse { fill: var(--color-surface-raised); }
+
+  .leader {
+    fill: none;
+    stroke: var(--color-ink-muted);
+    stroke-width: 1;
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    fill: var(--color-ink-muted);
+  }
+  .label-center { text-anchor: middle; }
+  .label-right { text-anchor: end; }
+
+  /* ---- moving subject: the vehicle drives along the floor lane toward
+         the scanner, through the warning field and into the protective
+         field. Resting (no-animation) position sits inside the protective
+         field — a real, representative "breach in progress" pose. ---- */
+  .car-mover {
+    offset-path: path("M -30 380 L 400 380");
+    offset-rotate: 0deg;
+    offset-distance: 60%;
+  }
+
+  /* ---- causal chain: rotation indicator is visible while the axis still
+         turns, the signal pulse rides the scanner -> controller -> drive ->
+         axis path, and the stop badge appears once Safe Torque Off lands.
+         Resting state depicts the chain already completed: rotation
+         hidden, stop badge shown, pulse parked at the axis — a single
+         complete, non-contradictory picture. ---- */
+  .signal-pulse {
+    offset-path: path("M 240 90 L 490 182 L 640 182 L 700 182 L 790 214 L 866 246");
+    offset-distance: 100%;
+  }
+  .rotation-indicator { opacity: 0; }
+  .stop-badge { opacity: 1; }
+
+  @supports (animation-timeline: view()) {
+    .diagram-frame {
+      view-timeline-name: --sfy-scroll;
+      view-timeline-axis: block;
+    }
+
+    @keyframes sfy-drive {
+      from { offset-distance: 0%; }
+      to { offset-distance: 60%; }
+    }
+    .car-mover {
+      animation: sfy-drive linear both;
+      animation-timeline: --sfy-scroll;
+      animation-range: entry 0% cover 55%;
+    }
+
+    @keyframes sfy-spin-fade {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+    .rotation-indicator {
+      animation: sfy-spin-fade linear both;
+      animation-timeline: --sfy-scroll;
+      animation-range: entry 15% cover 60%;
+    }
+
+    @keyframes sfy-pulse-travel {
+      from { offset-distance: 0%; }
+      to { offset-distance: 100%; }
+    }
+    .signal-pulse {
+      offset-path: path("M 240 90 L 490 182 L 640 182 L 700 182 L 790 214 L 866 246");
+      animation: sfy-pulse-travel linear both;
+      animation-timeline: --sfy-scroll;
+      animation-range: entry 35% cover 80%;
+    }
+
+    @keyframes sfy-stop-appear {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .stop-badge {
+      animation: sfy-stop-appear linear both;
+      animation-timeline: --sfy-scroll;
+      animation-range: entry 55% cover 85%;
+    }
+
+    @keyframes sfy-fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .annotations .callout {
+      opacity: 1;
+      animation: sfy-fade-in linear both;
+      animation-timeline: --sfy-scroll;
+      animation-range: entry 10% cover 45%;
+    }
+  }
+
+  /* No scroll-timeline support and/or reduced motion: the chain sits at
+     its completed state — vehicle stopped inside the protective field,
+     rotation indicator hidden, stop badge shown, signal pulse parked at
+     the axis, every annotation visible. A complete, readable diagram
+     either way. */
+  @media (prefers-reduced-motion: reduce) {
+    .car-mover { offset-distance: 60%; animation: none !important; }
+    .rotation-indicator { opacity: 0 !important; animation: none !important; }
+    .signal-pulse { offset-distance: 100%; animation: none !important; }
+    .stop-badge { opacity: 1 !important; animation: none !important; }
+    .annotations .callout { opacity: 1 !important; animation: none !important; }
+  }
+
+  .diagram-caption {
+    margin-top: 0.75rem;
+    max-width: var(--measure, 68ch);
+    font-size: var(--text-small);
+    color: var(--color-ink-muted);
+    line-height: var(--leading-body, 1.6);
+  }
+</style>

@@ -1,0 +1,369 @@
+---
+/**
+ * See src/components/diagrams/README.md for the house style this follows
+ * (stroke system, hand-drawn filter, annotation/leader-line pattern, the
+ * scrub-on-scroll hook, caption and accessibility patterns).
+ *
+ * Subject: the Industry 4.0 data architecture behind the OPC UA SCADA
+ * platform the owner built and shipped company-wide (see
+ * content/projects/opcua-scada-platform.md and content/roles/parkolay.md).
+ *
+ * Five ISA-95-style layers, field at the bottom to supervisory at the top:
+ *   FIELD        sensors, drives, motors, safety devices.
+ *   CONTROL      Siemens S7-1200, Allen-Bradley FLEX 5000, Lenze, GMT —
+ *                each speaking its own native/fieldbus protocol.
+ *   INTEGRATION  an OPC UA server (normalises the native industrial-Ethernet
+ *                controllers) and an FDI server (normalises the legacy
+ *                fieldbus drives) into one address space.
+ *   DATA         PostgreSQL (configuration), SQLite (local backups/logs),
+ *                Docker (remote-site deployment).
+ *   SUPERVISORY  the SCADA / 3D HMI, built in JavaScript and BabylonJS.
+ *
+ * The point of the diagram: parameters live in PostgreSQL and are pushed
+ * DOWN through OPC UA/FDI to the controllers at commissioning time, so a new
+ * site is configured, not programmed — the real change credited on the
+ * résumé ("cutting on-site commissioning roughly 40% per project"). The
+ * downward-moving dots on scroll are that parameter push, not a generic
+ * flourish.
+ */
+---
+<figure class="diagram reveal-on-enter">
+  <div class="diagram-frame">
+    <svg
+      viewBox="0 0 900 680"
+      role="img"
+      aria-labelledby="ind-title ind-desc"
+      class="diagram-svg"
+    >
+      <title id="ind-title">Industry 4.0 data architecture: field to SCADA over OPC UA</title>
+      <desc id="ind-desc">
+        A five-layer schematic of an automated-parking control stack. At the bottom, field
+        devices — sensors, drives, motors, safety scanners — wire into four controllers from
+        different vendors: Siemens SIMATIC S7-1200 over PROFINET, Allen-Bradley FLEX 5000 over
+        EtherNet/IP, and Lenze and GMT drive controllers over Modbus RS-485/RS-232 and CANopen
+        DS402. An OPC UA server and an FDI server normalise those four incompatible protocols
+        into one address space. Above that sits a data layer — PostgreSQL for configuration,
+        SQLite for local backups and logs, Docker for deployment to remote sites — and a
+        supervisory layer, a SCADA and 3D HMI built in JavaScript and BabylonJS. Animated dots
+        trace parameters flowing down from PostgreSQL, through the OPC UA and FDI servers, into
+        each controller — commissioning a new site by configuring it rather than programming
+        bespoke controller code for it.
+      </desc>
+
+      <filter id="ind-sketch" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.035" numOctaves="2" seed="13" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <marker id="ind-arrow-down" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto">
+        <path d="M0,0 L4,8 L8,0" class="marker-path" />
+      </marker>
+
+      <g class="ind-linework" filter="url(#ind-sketch)">
+        <!-- Facility frame -->
+        <rect x="24" y="10" width="852" height="628" rx="2" class="line-hair" />
+        <line x1="24" y1="638" x2="876" y2="638" class="line-ground" />
+
+        <!-- ===== SUPERVISORY (y 30-120) ===== -->
+        <rect x="60" y="30" width="780" height="90" class="line-med" />
+        <g class="hmi-icon">
+          <rect x="400" y="48" width="100" height="54" rx="2" class="line-thin" />
+          <path d="M 428 90 L 428 70 L 450 58 L 472 70 L 472 90 M 428 70 L 450 82 L 472 70 M 450 82 L 450 90" class="line-thin" />
+        </g>
+
+        <!-- ===== gap1: supervisory <-> data (OPC UA live read) ===== -->
+        <line x1="450" y1="120" x2="450" y2="165" class="line-thin dashed" />
+
+        <!-- ===== DATA (y 165-255) ===== -->
+        <rect x="60" y="165" width="780" height="90" class="line-med" />
+        <!-- PostgreSQL cylinder -->
+        <g transform="translate(190,185)">
+          <ellipse cx="0" cy="0" rx="42" ry="10" class="line-thin" />
+          <line x1="-42" y1="0" x2="-42" y2="40" class="line-thin" />
+          <line x1="42" y1="0" x2="42" y2="40" class="line-thin" />
+          <path d="M -42 40 A 42 10 0 0 0 42 40" class="line-thin" />
+        </g>
+        <!-- SQLite cylinder -->
+        <g transform="translate(450,185)">
+          <ellipse cx="0" cy="0" rx="38" ry="9" class="line-thin" />
+          <line x1="-38" y1="0" x2="-38" y2="38" class="line-thin" />
+          <line x1="38" y1="0" x2="38" y2="38" class="line-thin" />
+          <path d="M -38 38 A 38 9 0 0 0 38 38" class="line-thin" />
+        </g>
+        <!-- Docker deployment box -->
+        <g transform="translate(710,185)">
+          <rect x="-42" y="-20" width="84" height="42" rx="2" class="line-thin" />
+          <rect x="-30" y="-8" width="14" height="14" class="line-hair" />
+          <rect x="-11" y="-8" width="14" height="14" class="line-hair" />
+          <rect x="8" y="-8" width="14" height="14" class="line-hair" />
+          <rect x="-11" y="-23" width="14" height="14" class="line-hair" />
+        </g>
+
+        <!-- ===== gap2: data -> integration (parameter push, OPC UA) ===== -->
+        <path d="M 190 225 L 190 268 L 320 268 L 320 300" class="line-thin dashed" marker-end="url(#ind-arrow-down)" />
+
+        <!-- ===== INTEGRATION (y 300-380) ===== -->
+        <rect x="60" y="300" width="780" height="80" class="line-med" />
+        <rect x="220" y="316" width="200" height="48" rx="2" class="line-thin" />
+        <rect x="480" y="316" width="200" height="48" rx="2" class="line-thin" />
+        <line x1="420" y1="340" x2="480" y2="340" class="line-thin" />
+
+        <!-- ===== gap3: integration -> control, one fan line per controller ===== -->
+        <path d="M 270 364 L 270 392 L 165 392 L 165 435" class="line-thin dashed" marker-end="url(#ind-arrow-down)" />
+        <path d="M 370 364 L 370 392 L 355 392 L 355 435" class="line-thin dashed" marker-end="url(#ind-arrow-down)" />
+        <path d="M 530 364 L 530 392 L 545 392 L 545 435" class="line-thin dashed" marker-end="url(#ind-arrow-down)" />
+        <path d="M 630 364 L 630 392 L 735 392 L 735 435" class="line-thin dashed" marker-end="url(#ind-arrow-down)" />
+
+        <!-- ===== CONTROL (y 435-515) ===== -->
+        <rect x="60" y="435" width="780" height="80" class="line-med" />
+        <rect x="90" y="450" width="150" height="50" rx="2" class="line-thin" />
+        <rect x="280" y="450" width="150" height="50" rx="2" class="line-thin" />
+        <rect x="470" y="450" width="150" height="50" rx="2" class="line-thin" />
+        <rect x="660" y="450" width="150" height="50" rx="2" class="line-thin" />
+
+        <!-- ===== gap4: control -> field, hardwired I/O ===== -->
+        <line x1="165" y1="515" x2="165" y2="560" class="line-thin" marker-end="url(#ind-arrow-down)" />
+        <line x1="355" y1="515" x2="355" y2="560" class="line-thin" marker-end="url(#ind-arrow-down)" />
+        <line x1="545" y1="515" x2="545" y2="560" class="line-thin" marker-end="url(#ind-arrow-down)" />
+        <line x1="735" y1="515" x2="735" y2="560" class="line-thin" marker-end="url(#ind-arrow-down)" />
+
+        <!-- ===== FIELD (y 560-620) ===== -->
+        <rect x="60" y="560" width="780" height="60" class="line-med" />
+        <!-- sensor -->
+        <g transform="translate(165,590)">
+          <circle r="10" class="line-thin" />
+          <path d="M -10 0 L 10 0 M 0 -10 L 0 10" class="line-thin" />
+        </g>
+        <!-- motor 1 -->
+        <g transform="translate(355,590)">
+          <circle r="12" class="line-med" />
+        </g>
+        <!-- motor 2 / drive -->
+        <g transform="translate(545,590)">
+          <circle r="12" class="line-med" />
+        </g>
+        <!-- safety scanner -->
+        <g transform="translate(735,588)">
+          <circle r="6" class="line-med" />
+          <path d="M 0 6 L -28 30 M 0 6 L 28 30" class="line-thin dashed" />
+        </g>
+      </g>
+
+      <!-- Crisp (unfiltered) text: box labels, layer labels, callouts, tokens -->
+
+      <!-- Integration server labels -->
+      <text x="320" y="336" class="box-label">OPC UA Server</text>
+      <text x="320" y="352" class="box-sublabel">Siemens · Allen-Bradley</text>
+      <text x="580" y="336" class="box-label">FDI Server</text>
+      <text x="580" y="352" class="box-sublabel">Lenze · GMT</text>
+
+      <!-- Controller name labels -->
+      <text x="165" y="479" class="box-label">S7-1200</text>
+      <text x="355" y="479" class="box-label">FLEX 5000</text>
+      <text x="545" y="479" class="box-label">Lenze</text>
+      <text x="735" y="479" class="box-label">GMT</text>
+
+      <!-- Protocol labels, offset beside their fan line -->
+      <text x="120" y="408" class="proto-label">PROFINET</text>
+      <text x="378" y="408" class="proto-label">EtherNet/IP</text>
+      <text x="553" y="408" class="proto-label">Modbus RS-485/RS-232</text>
+      <text x="743" y="408" class="proto-label">CANopen DS402</text>
+
+      <!-- Motor letter symbols (IEC circled-M), unfiltered for legibility -->
+      <text x="355" y="595" class="motor-label">M</text>
+      <text x="545" y="595" class="motor-label">M</text>
+
+      <!-- Data-layer icon labels -->
+      <text x="190" y="243" class="icon-label">PostgreSQL</text>
+      <text x="450" y="240" class="icon-label">SQLite</text>
+      <text x="710" y="228" class="icon-label">Docker</text>
+
+      <!-- Parameter-flow tokens: animate on scroll, resting at a visible mid-flow point -->
+      <g class="param-tokens">
+        <circle r="4" class="param-token token-1" />
+        <circle r="4" class="param-token token-2" />
+        <circle r="4" class="param-token token-3" />
+        <circle r="4" class="param-token token-4" />
+      </g>
+
+      <!-- Layer labels, left margin -->
+      <g class="layer-labels">
+        <text x="40" y="79" class="layer-label">SUPERVISORY</text>
+        <text x="40" y="214" class="layer-label">DATA</text>
+        <text x="40" y="344" class="layer-label">INTEGRATION</text>
+        <text x="40" y="479" class="layer-label">CONTROL</text>
+        <text x="40" y="594" class="layer-label">FIELD</text>
+      </g>
+
+      <!-- Annotations: leader lines with technical labels -->
+      <g class="annotations">
+        <g class="callout">
+          <path d="M 472 75 L 530 62 L 560 58" class="leader" />
+          <text x="564" y="56" class="label">SCADA / 3D HMI · JavaScript, BabylonJS</text>
+        </g>
+        <g class="callout">
+          <path d="M 190 165 L 150 156 L 108 150" class="leader" />
+          <text x="108" y="146" class="label">PostgreSQL · source of truth</text>
+        </g>
+        <g class="callout key-callout">
+          <path d="M 620 286 L 500 300" class="leader" />
+          <text x="640" y="280" class="label label-center key-label">Configured, not programmed — commissioning cut ≈40%</text>
+        </g>
+        <g class="callout">
+          <path d="M 165 560 L 165 540 L 220 532" class="leader" />
+          <text x="224" y="536" class="label">Field devices · sensors, drives, motors, safety scanners</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption class="diagram-caption">
+    Machine parameters live in one database and push down through OPC UA to every controller
+    at commissioning, so bringing up a new site means configuring it, not writing bespoke PLC
+    code for it — the change behind a roughly 40% cut in on-site commissioning time.
+  </figcaption>
+</figure>
+
+<style>
+  .diagram {
+    margin: 0;
+    padding: 0;
+  }
+
+  .diagram-frame {
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-line);
+  }
+
+  .diagram-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---- house stroke system ---- */
+  .line-hair { fill: none; stroke: var(--color-line); stroke-width: 1; }
+  .line-thin { fill: none; stroke: var(--color-ink-muted); stroke-width: 1.25; stroke-linecap: round; }
+  .line-med { fill: none; stroke: var(--color-ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .line-ground { stroke: var(--color-line); stroke-width: 1.5; }
+  .dashed { stroke-dasharray: 3 4; }
+  .marker-path { fill: none; stroke: var(--color-ink-muted); stroke-width: 1.25; stroke-linejoin: round; }
+
+  .box-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    fill: var(--color-ink);
+    text-anchor: middle;
+  }
+  .box-sublabel {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    fill: var(--color-ink-muted);
+    text-anchor: middle;
+  }
+  .icon-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--color-ink-muted);
+    text-anchor: middle;
+  }
+  .motor-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    fill: var(--color-ink);
+    text-anchor: middle;
+  }
+
+  .layer-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    fill: var(--color-ink-muted);
+    text-anchor: start;
+  }
+
+  .leader {
+    fill: none;
+    stroke: var(--color-ink-muted);
+    stroke-width: 1;
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    fill: var(--color-ink-muted);
+  }
+  .label-right { text-anchor: end; }
+  .label-center { text-anchor: middle; }
+  .proto-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--color-ink-muted);
+    text-anchor: start;
+  }
+
+  .key-label {
+    fill: var(--color-accent);
+    font-size: 12px;
+  }
+
+  /* ---- parameter-flow tokens: the downward push from PostgreSQL through
+         OPC UA/FDI to each controller at commissioning ---- */
+  .param-token {
+    fill: var(--color-accent);
+    stroke: none;
+    offset-rotate: 0deg;
+  }
+  .token-1 { offset-path: path("M 190 225 L 190 268 L 320 268 L 320 300 L 320 364 L 270 364 L 270 392 L 165 392 L 165 435"); offset-distance: 42%; }
+  .token-2 { offset-path: path("M 190 225 L 190 268 L 320 268 L 320 300 L 320 364 L 370 364 L 370 392 L 355 392 L 355 435"); offset-distance: 42%; }
+  .token-3 { offset-path: path("M 190 225 L 190 268 L 320 268 L 320 300 L 420 340 L 480 340 L 530 364 L 530 392 L 545 392 L 545 435"); offset-distance: 42%; }
+  .token-4 { offset-path: path("M 190 225 L 190 268 L 320 268 L 320 300 L 420 340 L 480 340 L 630 364 L 630 392 L 735 392 L 735 435"); offset-distance: 42%; }
+
+  @supports (animation-timeline: view()) {
+    .diagram-frame {
+      view-timeline-name: --ind-scroll;
+      view-timeline-axis: block;
+    }
+
+    @keyframes ind-flow {
+      from { offset-distance: 0%; }
+      to { offset-distance: 100%; }
+    }
+
+    .param-token {
+      animation: ind-flow linear infinite;
+      animation-timeline: --ind-scroll;
+    }
+    .token-1 { animation-range: entry 0% cover 80%; animation-duration: 2.4s; }
+    .token-2 { animation-range: entry 5% cover 85%; animation-duration: 2.4s; }
+    .token-3 { animation-range: entry 10% cover 90%; animation-duration: 2.4s; }
+    .token-4 { animation-range: entry 15% cover 95%; animation-duration: 2.4s; }
+
+    @keyframes ind-fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .annotations .callout {
+      opacity: 1;
+      animation: ind-fade-in linear both;
+      animation-timeline: --ind-scroll;
+      animation-range: entry 10% cover 45%;
+    }
+  }
+
+  /* No scroll-timeline support and/or reduced motion: tokens sit mid-flow,
+     already visible, and every annotation is fully drawn — a complete,
+     readable diagram either way. */
+  @media (prefers-reduced-motion: reduce) {
+    .param-token { offset-distance: 42%; animation: none !important; }
+    .annotations .callout { opacity: 1 !important; animation: none !important; }
+  }
+
+  .diagram-caption {
+    margin-top: 0.75rem;
+    max-width: var(--measure, 68ch);
+    font-size: var(--text-small);
+    color: var(--color-ink-muted);
+    line-height: var(--leading-body, 1.6);
+  }
+</style>

@@ -1,0 +1,336 @@
+---
+/**
+ * See src/components/diagrams/README.md for the house style this follows
+ * (stroke system, hand-drawn filter, annotation/leader convention, caption
+ * and accessibility patterns, scrub-on-scroll hook).
+ *
+ * Subject: the licence-plate recognition pipeline built on OpenCV — camera
+ * capture through to a plate string handed to the parking system for
+ * billing and retrieval. Shipped alongside three other field subsystems
+ * (Raspberry Pi Linux HMI, Bluetooth control, RFID authentication) — see
+ * content/projects/license-plate-recognition.md.
+ */
+---
+<figure class="diagram reveal-on-enter">
+  <div class="diagram-frame">
+    <svg
+      viewBox="0 0 900 380"
+      role="img"
+      aria-labelledby="mv-title mv-desc"
+      class="diagram-svg"
+    >
+      <title id="mv-title">Licence-plate recognition pipeline, camera to billing system</title>
+      <desc id="mv-desc">
+        A schematic OpenCV image-processing pipeline: a camera frame is converted to
+        greyscale, edge-detected to find the plate's contour, the plate region is located
+        and perspective-corrected, its characters are segmented and recognised, and the
+        resulting plate string is emitted to the parking system for billing and retrieval —
+        alongside three other field subsystems: a Raspberry Pi Linux HMI, Bluetooth control
+        for semi-automatic stackers, and RFID authentication.
+      </desc>
+
+      <filter id="mv-sketch" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.035" numOctaves="2" seed="11" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <g class="mv-linework" filter="url(#mv-sketch)">
+        <!-- Facility / diagram frame -->
+        <rect x="24" y="64" width="852" height="280" rx="2" class="line-hair" />
+        <line x1="24" y1="344" x2="876" y2="344" class="line-ground" />
+
+        <!-- Camera housing -->
+        <g class="camera">
+          <rect x="24" y="132" width="20" height="16" rx="2" class="line-med" />
+          <circle cx="44" cy="140" r="5" class="line-med" />
+          <path d="M 49 140 L 56 126 M 49 140 L 56 154" class="line-thin dashed" />
+        </g>
+        <line x1="52" y1="140" x2="56" y2="142" class="line-thin" marker-end="url(#mv-arrow)" />
+
+        <!-- Stage 1: capture -->
+        <g class="stage stage-1" transform="translate(56, 112)">
+          <rect x="0" y="0" width="64" height="60" class="line-hair" />
+          <path d="M 14 30 L 20 18 L 38 18 L 46 30" class="line-med" />
+          <rect x="8" y="30" width="40" height="14" rx="3" class="line-med" />
+          <circle cx="18" cy="46" r="5" class="line-thin" />
+          <circle cx="42" cy="46" r="5" class="line-thin" />
+          <rect x="20" y="40" width="16" height="6" class="line-thin" />
+        </g>
+
+        <!-- Stage 2: greyscale -->
+        <g class="stage stage-2" transform="translate(140, 112)">
+          <rect x="0" y="0" width="64" height="60" class="line-hair" />
+          <path d="M 14 30 L 20 18 L 38 18 L 46 30" class="line-thin" />
+          <rect x="8" y="30" width="40" height="14" rx="3" class="line-thin" />
+          <path d="M 6 50 L 20 36 M 16 54 L 32 34 M 28 54 L 46 28 M 40 50 L 58 26 M 50 44 L 60 34" class="line-thin" />
+        </g>
+
+        <!-- Stage 3: edge / contour detection -->
+        <g class="stage stage-3" transform="translate(224, 112)">
+          <rect x="0" y="0" width="64" height="60" class="line-hair" />
+          <path d="M 14 30 L 20 18 L 38 18 L 46 30" class="line-thin dashed" />
+          <rect x="8" y="30" width="40" height="14" rx="3" class="line-thin dashed" />
+          <rect x="20" y="40" width="16" height="6" class="line-thin dashed" />
+          <circle cx="20" cy="40" r="1.4" class="line-med" />
+          <circle cx="36" cy="40" r="1.4" class="line-med" />
+          <circle cx="20" cy="46" r="1.4" class="line-med" />
+          <circle cx="36" cy="46" r="1.4" class="line-med" />
+        </g>
+
+        <!-- Stage 4: plate localisation -->
+        <g class="stage stage-4" transform="translate(308, 112)">
+          <rect x="0" y="0" width="64" height="60" class="line-hair" />
+          <rect x="14" y="24" width="36" height="14" class="line-med" />
+          <rect x="10" y="20" width="44" height="22" class="line-thin dashed" />
+          <path d="M 10 20 L 10 26 M 10 20 L 16 20" class="line-thin" />
+          <path d="M 54 20 L 54 26 M 54 20 L 48 20" class="line-thin" />
+          <path d="M 10 42 L 10 36 M 10 42 L 16 42" class="line-thin" />
+          <path d="M 54 42 L 54 36 M 54 42 L 48 42" class="line-thin" />
+        </g>
+
+        <!-- Stage 5: perspective correction (de-skew) -->
+        <g class="stage stage-5" transform="translate(392, 112)">
+          <rect x="0" y="0" width="64" height="60" class="line-hair" />
+          <path d="M 6 44 L 16 18 L 44 16 L 52 42 Z" class="line-thin dashed" />
+          <rect x="12" y="24" width="40" height="16" class="line-med" />
+          <path d="M 16 18 L 12 24 M 44 16 L 52 24" class="line-thin" marker-end="url(#mv-arrow)" />
+        </g>
+
+        <!-- Stage 6: character segmentation -->
+        <g class="stage stage-6" transform="translate(476, 112)">
+          <rect x="0" y="0" width="64" height="60" class="line-hair" />
+          <rect x="6" y="22" width="52" height="18" class="line-med" />
+          <path d="M 14.7 22 L 14.7 40 M 23.3 22 L 23.3 40 M 32 22 L 32 40 M 40.7 22 L 40.7 40 M 49.3 22 L 49.3 40" class="line-thin" />
+        </g>
+
+        <!-- Stage 7: character recognition -->
+        <g class="stage stage-7" transform="translate(560, 112)">
+          <rect x="0" y="0" width="64" height="60" class="line-hair" />
+          <rect x="6" y="22" width="52" height="18" class="line-med" />
+          <path d="M 14.7 22 L 14.7 40 M 23.3 22 L 23.3 40 M 32 22 L 32 40 M 40.7 22 L 40.7 40 M 49.3 22 L 49.3 40" class="line-thin" />
+          <path d="M 9 36 L 12 26 M 19 36 L 22 26 L 25 36 M 28 36 L 28 26 L 34 26 M 38 36 L 38 26 L 43 36 M 43 26 L 43 36 M 51 36 L 51 26 L 55 26" class="line-thin glyphs" />
+          <path d="M 50 8 L 55 13 L 62 4" class="line-med" />
+        </g>
+
+        <!-- Stage 8: plate string frame (text drawn outside filtered group) -->
+        <g class="stage stage-8" transform="translate(644, 112)">
+          <rect x="0" y="0" width="64" height="60" class="line-hair" />
+          <rect x="2" y="25" width="60" height="12" class="line-med" />
+        </g>
+
+        <!-- Pipeline connector arrows -->
+        <path d="M 120 142 L 140 142" class="line-thin" marker-end="url(#mv-arrow)" />
+        <path d="M 204 142 L 224 142" class="line-thin" marker-end="url(#mv-arrow)" />
+        <path d="M 288 142 L 308 142" class="line-thin" marker-end="url(#mv-arrow)" />
+        <path d="M 372 142 L 392 142" class="line-thin" marker-end="url(#mv-arrow)" />
+        <path d="M 456 142 L 476 142" class="line-thin" marker-end="url(#mv-arrow)" />
+        <path d="M 540 142 L 560 142" class="line-thin" marker-end="url(#mv-arrow)" />
+        <path d="M 624 142 L 644 142" class="line-thin" marker-end="url(#mv-arrow)" />
+        <path d="M 708 142 L 726 142" class="line-thin" marker-end="url(#mv-arrow)" />
+
+        <!-- Output: parking system -->
+        <rect x="726" y="112" width="118" height="60" class="line-med" />
+
+        <!-- Convergence of the four field subsystems onto the parking system -->
+        <path d="M 169 250 L 785 210" class="line-thin dashed" />
+        <path d="M 439 250 L 785 210" class="line-thin dashed" />
+        <path d="M 709 250 L 785 210" class="line-thin dashed" />
+        <path d="M 785 210 L 785 172" class="line-thin" marker-end="url(#mv-arrow-down)" />
+
+        <!-- Field subsystem 2: Raspberry Pi Linux HMI -->
+        <g class="subsystem">
+          <rect x="44" y="250" width="250" height="56" class="line-hair" />
+        </g>
+        <!-- Field subsystem 3: Bluetooth control -->
+        <g class="subsystem">
+          <rect x="314" y="250" width="250" height="56" class="line-hair" />
+        </g>
+        <!-- Field subsystem 4: RFID authentication -->
+        <g class="subsystem">
+          <rect x="584" y="250" width="250" height="56" class="line-hair" />
+        </g>
+      </g>
+
+      <!-- Moving read-head: traverses the pipeline on scroll -->
+      <g class="mv-mover">
+        <circle cx="0" cy="0" r="9" class="line-med mover-ring" />
+        <line x1="-13" y1="0" x2="-9" y2="0" class="line-med" />
+        <line x1="9" y1="0" x2="13" y2="0" class="line-med" />
+        <line x1="0" y1="-13" x2="0" y2="-9" class="line-med" />
+        <line x1="0" y1="9" x2="0" y2="13" class="line-med" />
+      </g>
+
+      <marker id="mv-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8" class="marker-path" />
+      </marker>
+      <marker id="mv-arrow-down" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8" class="marker-path" />
+      </marker>
+
+      <!-- Crisp text layer: plate glyphs and every label live outside the
+           filtered linework group so they stay sharp while animating. -->
+      <g class="mv-text">
+        <text x="88" y="188" class="label label-center">Capture</text>
+        <text x="172" y="188" class="label label-center">Greyscale</text>
+        <text x="256" y="188" class="label label-center">Edges</text>
+        <text x="340" y="188" class="label label-center">Locate plate</text>
+        <text x="424" y="188" class="label label-center">De-skew</text>
+        <text x="508" y="188" class="label label-center">Segment</text>
+        <text x="592" y="188" class="label label-center">Recognise</text>
+        <text x="676" y="188" class="label label-center">Plate string</text>
+
+        <text x="676" y="146" class="plate-string label-center">34 ABC 123</text>
+        <text x="785" y="136" class="label label-center">Parking</text>
+        <text x="785" y="150" class="label label-center">system</text>
+
+        <text x="169" y="272" class="label label-center">Raspberry Pi</text>
+        <text x="169" y="286" class="label label-center">Linux HMI · transfer cabin</text>
+        <text x="439" y="272" class="label label-center">Bluetooth control</text>
+        <text x="439" y="286" class="label label-center">semi-automatic stackers</text>
+        <text x="709" y="272" class="label label-center">RFID</text>
+        <text x="709" y="286" class="label label-center">retrieval authentication</text>
+
+        <text x="44" y="30" class="label">OpenCV pipeline · Python, Raspberry Pi</text>
+        <text x="785" y="30" class="label label-center">→ billing + retrieval</text>
+      </g>
+
+      <!-- Annotations -->
+      <g class="annotations">
+        <g class="callout">
+          <path d="M 256 112 L 256 52 L 300 40" class="leader" />
+          <text x="304" y="36" class="label">cv2.Canny + findContours → plate boundary</text>
+        </g>
+        <g class="callout">
+          <path d="M 424 112 L 424 66 L 468 54" class="leader" />
+          <text x="472" y="50" class="label">homography warp corrects skew angle</text>
+        </g>
+        <g class="callout">
+          <path d="M 785 112 L 785 46" class="leader" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption class="diagram-caption">
+    Deterministic OpenCV pipeline, not machine-learning magic: a captured frame is
+    greyscaled, edge-detected, located, de-skewed, segmented and read character-by-character
+    into a plate string — one of four field subsystems (with a Raspberry Pi Linux HMI,
+    Bluetooth stacker control, and RFID) that hand the parking system what it needs to bill
+    and retrieve a car.
+  </figcaption>
+</figure>
+
+<style>
+  .diagram {
+    margin: 0;
+    padding: 0;
+  }
+
+  .diagram-frame {
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-line);
+  }
+
+  .diagram-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---- house stroke system ---- */
+  .line-hair { fill: none; stroke: var(--color-line); stroke-width: 1; }
+  .line-thin { fill: none; stroke: var(--color-ink-muted); stroke-width: 1.25; stroke-linecap: round; }
+  .line-med { fill: none; stroke: var(--color-ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .line-ground { stroke: var(--color-line); stroke-width: 1.5; }
+  .dashed { stroke-dasharray: 3 4; }
+  .marker-path { fill: none; stroke: var(--color-ink-muted); stroke-width: 1.25; stroke-linejoin: round; }
+  .glyphs { opacity: 0.85; }
+  .mover-ring { fill: var(--color-surface-raised); }
+
+  .leader {
+    fill: none;
+    stroke: var(--color-ink-muted);
+    stroke-width: 1;
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    fill: var(--color-ink-muted);
+  }
+  .label-center { text-anchor: middle; }
+  .plate-string {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0;
+    fill: var(--color-ink);
+  }
+
+  /* ---- the moving read-head: house convention for a subject that
+         traces a path through a diagram. It rides the pipeline's connector
+         line, distinct from the static stage cells, so it reads as the
+         frame progressing through the process. Resting position is
+         mid-pipeline, already visible and legible. ---- */
+  .mv-mover {
+    offset-path: path("M 120 142 L 844 142");
+    offset-distance: 46%;
+  }
+
+  @supports (animation-timeline: view()) {
+    .diagram-frame {
+      view-timeline-name: --mv-scroll;
+      view-timeline-axis: block;
+    }
+
+    @keyframes mv-scan {
+      from { offset-distance: 0%; }
+      to { offset-distance: 100%; }
+    }
+    .mv-mover {
+      animation: mv-scan linear both;
+      animation-timeline: --mv-scroll;
+      animation-range: entry 0% cover 70%;
+    }
+
+    @keyframes mv-fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .stage-1 { animation: mv-fade-in linear both; animation-timeline: --mv-scroll; animation-range: entry 0% cover 20%; }
+    .stage-2 { animation: mv-fade-in linear both; animation-timeline: --mv-scroll; animation-range: entry 5% cover 25%; }
+    .stage-3 { animation: mv-fade-in linear both; animation-timeline: --mv-scroll; animation-range: entry 10% cover 30%; }
+    .stage-4 { animation: mv-fade-in linear both; animation-timeline: --mv-scroll; animation-range: entry 15% cover 35%; }
+    .stage-5 { animation: mv-fade-in linear both; animation-timeline: --mv-scroll; animation-range: entry 20% cover 40%; }
+    .stage-6 { animation: mv-fade-in linear both; animation-timeline: --mv-scroll; animation-range: entry 25% cover 45%; }
+    .stage-7 { animation: mv-fade-in linear both; animation-timeline: --mv-scroll; animation-range: entry 30% cover 50%; }
+    .stage-8 { animation: mv-fade-in linear both; animation-timeline: --mv-scroll; animation-range: entry 35% cover 55%; }
+
+    .annotations .callout {
+      opacity: 1;
+      animation: mv-fade-in linear both;
+      animation-timeline: --mv-scroll;
+      animation-range: entry 10% cover 45%;
+    }
+  }
+
+  /* No scroll-timeline support and/or reduced motion: every stage sits
+     fully visible and the read-head rests mid-pipeline — a complete,
+     readable diagram either way. */
+  @media (prefers-reduced-motion: reduce) {
+    .mv-mover { offset-distance: 40%; animation: none !important; }
+    .stage-1, .stage-2, .stage-3, .stage-4, .stage-5, .stage-6, .stage-7, .stage-8 {
+      opacity: 1 !important;
+      animation: none !important;
+    }
+    .annotations .callout { opacity: 1 !important; animation: none !important; }
+  }
+
+  .diagram-caption {
+    margin-top: 0.75rem;
+    max-width: var(--measure, 68ch);
+    font-size: var(--text-small);
+    color: var(--color-ink-muted);
+    line-height: var(--leading-body, 1.6);
+  }
+</style>
