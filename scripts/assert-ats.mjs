@@ -24,9 +24,11 @@ const required = [
   'Assistant Electrical Engineer',
   'Bahria University',
   'Kocaeli University',
+  'Summary',
   'Experience',
   'Technologies',
   'Education',
+  'Publications',
   'March 2022',
   'February 2021',
   // A prior defect silently dropped the location/contact block and the
@@ -66,16 +68,22 @@ if (experienceIndex > -1 && educationIndex > -1 && experienceIndex > educationIn
   failures.push('Experience must appear before Education in reading order.');
 }
 
-// The site nav (Header.astro) renders the run "Experience Projects
-// Research Resume". None of those four words appear consecutively
-// anywhere in the resume content itself — the resume's own "Experience"
-// heading is followed by role content, not "Projects" — so this run
-// showing up in the text layer means print.css failed to hide `nav` and
-// the PDF is unstyled site chrome rather than the resume. "Projects" in
-// particular never appears anywhere in the resume body at all, which
-// makes it a clean, unambiguous tripwire on its own.
-if (/Projects\s*Research\s*Resume/.test(text) || text.includes('Projects')) {
-  failures.push('PDF text layer contains site navigation labels; the print stylesheet did not hide <nav>.');
+// The site nav (Header.astro) renders "Experience Projects Research
+// Resume" as an adjacent run. A single one of these words can legitimately
+// appear in resume prose (the resume is *about* industrial projects, and
+// "Experience"/"Education" are section headings), so a bare substring
+// check on any one label is a landmine — it fires on ordinary content
+// edits that have nothing to do with the nav leaking through. Requiring
+// two nav labels to appear adjacent, in nav order, with only whitespace
+// or a light separator between them is what an unstyled page leaking
+// navigation actually looks like, and legitimate resume prose will not
+// produce that pattern.
+const NAV_LABELS = ['Experience', 'Projects', 'Research', 'Resume'];
+const navRun = new RegExp(
+  `\\b(?:${NAV_LABELS.join('|')})\\b[\\s·|]{0,3}\\b(?:${NAV_LABELS.join('|')})\\b`,
+);
+if (navRun.test(text)) {
+  failures.push('PDF text contains a run of navigation labels — the print stylesheet did not apply.');
 }
 
 if (failures.length > 0) {
