@@ -1,30 +1,57 @@
 ---
+/**
+ * Homepage — a scroll narrative, not a boxed brochure (see
+ * .superpowers/rebuild/BRIEF.md). Everything a visitor needs to know —
+ * who he is, his scale, what he actually builds — is visible in the first
+ * viewport without scrolling. From there the page walks through the real
+ * machines in the order a car meets them, pausing at each one to name the
+ * project behind it, then closes with career record and contact.
+ *
+ * All nine diagrams are used exactly once, each preceded by one plain
+ * sentence of connective prose. No component here invents a number —
+ * every figure traces back to content/** via src/lib/resume.ts.
+ */
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import StatBlock from '../components/StatBlock.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
 import { buildResumeModel, experienceRanges } from '../lib/resume';
 import { totalExperienceYears } from '../lib/dates';
 import { buildPersonGraph } from '../lib/schema-org';
 
+import KeyFigures from '../components/stats/KeyFigures.astro';
+import CareerLadder from '../components/stats/CareerLadder.astro';
+import CapabilityMap from '../components/stats/CapabilityMap.astro';
+import CareerTimeline from '../components/stats/CareerTimeline.astro';
+import ProjectStatCard from '../components/stats/ProjectStatCard.astro';
+
+import ConveyorLift from '../components/diagrams/ConveyorLift.astro';
+import MotionControl from '../components/diagrams/MotionControl.astro';
+import SafetyChain from '../components/diagrams/SafetyChain.astro';
+import AgvRouting from '../components/diagrams/AgvRouting.astro';
+import MachineVision from '../components/diagrams/MachineVision.astro';
+import IndustryStack from '../components/diagrams/IndustryStack.astro';
+import SingleLine from '../components/diagrams/SingleLine.astro';
+import PidLoop from '../components/diagrams/PidLoop.astro';
+import CodesysLogic from '../components/diagrams/CodesysLogic.astro';
+
 const model = await buildResumeModel();
 const years = totalExperienceYears(experienceRanges(model));
-const projects = (await getCollection('projects'))
-  .filter((p) => p.data.featured)
-  .sort((a, b) => a.data.order - b.data.order);
 const jsonLd = buildPersonGraph(model, Astro.site!.href);
 
-const stats = [
-  { value: `${years} yrs`, label: 'Industrial automation' },
-  { value: '15', label: 'Installations commissioned' },
-  { value: '5', label: 'Countries delivered in' },
-  { value: '11', label: 'Engineers led on site' },
-];
+const projects = await getCollection('projects');
+const byId = (id: string) => {
+  const p = projects.find((entry) => entry.id === id);
+  if (!p) throw new Error(`content/projects/${id}.md not found`);
+  return p;
+};
+const commissioning = byId('robotic-parking-commissioning');
+const routing = byId('pathfinding-retrieval');
+const vision = byId('license-plate-recognition');
+const scada = byId('opcua-scada-platform');
 
-const currentRole = model.roles[0]?.titles[0];
-const controllers = model.skills.find((g) => g.group.startsWith('Controllers'))?.items ?? [];
+const railways = model.roles.find((r) => r.company === 'Pakistan Railways');
+const parkolay = model.roles.find((r) => r.company === 'Parkolay');
 ---
 <Base
   title={`${model.profile.name} — ${model.profile.headline}`}
@@ -33,175 +60,298 @@ const controllers = model.skills.find((g) => g.group.startsWith('Controllers'))?
 >
   <Header slot="header" />
 
-  <section class="hero">
-    <div class="hero-inner">
-      <p class="eyebrow">
-        {model.profile.headline} &middot; {model.profile.city}, {model.profile.country}
-      </p>
+  <article class="page">
+    <!-- ============================================================ -->
+    <!-- Immediate identity + scale. No hero mask, no slow reveal.    -->
+    <!-- ============================================================ -->
+    <header class="hero">
+      <p class="eyebrow">{model.profile.headline} &middot; {model.profile.city}, {model.profile.country}</p>
       <h1 class="hero-name">{model.profile.name}</h1>
       <p class="hero-summary">{model.profile.summary}</p>
+      <KeyFigures model={model} />
+    </header>
 
-      <div class="hero-meta">
-        <p><span class="hero-meta-label">Status</span> {currentRole?.name} at {model.roles[0]?.company}</p>
-        <p><span class="hero-meta-label">Authorization</span> {model.profile.workAuthorization}</p>
+    <!-- ============================================================ -->
+    <!-- The machines, in the order a car meets them.                 -->
+    <!-- ============================================================ -->
+    <section class="beat">
+      <h2 class="beat-title">How a car gets parked</h2>
+      <p class="lede">
+        A driver leaves the car in a transfer cabin and the building takes it from there.
+        Three machines move it: a conveyor loads it, a lift raises it to its level, and a
+        turntable rotates it into an empty bay.
+      </p>
+      <ConveyorLift />
+
+      <p class="lede lede--after">
+        Every one of those axes is a servo motor, and getting more power out of the same
+        motor frame without changing the hardware means retuning the drive — pushing it to
+        87&nbsp;Hz delta operation instead of the standard 50&nbsp;Hz.
+      </p>
+      <MotionControl />
+
+      <p class="lede lede--after">
+        None of it can share a room with a person without a safety layer underneath it. A
+        LiDAR scanner watches the entry point, and the instant someone crosses into the
+        protective field, the safety controller commands the drive to a Safe Torque Off.
+      </p>
+      <SafetyChain />
+
+      <div class="project-inline">
+        <ProjectStatCard
+          index={1}
+          title={commissioning.data.title}
+          outcome={commissioning.data.outcome}
+          tech={commissioning.data.tech}
+          period={commissioning.data.period}
+          href={`/projects/${commissioning.id}/`}
+        />
       </div>
+    </section>
 
-      <StatBlock stats={stats} />
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-inner">
-      <div class="section-head">
-        <h2 class="section-title">Selected work</h2>
-        <a href="/projects/" class="section-link">All projects &rarr;</a>
+    <section class="beat">
+      <h2 class="beat-title">Getting a car out fast</h2>
+      <p class="lede">
+        Retrieval time is the number a customer actually judges the facility on. The
+        difference between a route that merely works and one that's shortest is which lift
+        and how many handovers it takes to reach the bay.
+      </p>
+      <AgvRouting />
+      <div class="project-inline">
+        <ProjectStatCard
+          index={2}
+          title={routing.data.title}
+          outcome={routing.data.outcome}
+          tech={routing.data.tech}
+          period={routing.data.period}
+          href={`/projects/${routing.id}/`}
+        />
       </div>
-      <div class="project-grid">
-        {projects.map((project, i) => (
-          <ProjectCard
-            index={i + 1}
-            title={project.data.title}
-            summary={project.data.summary}
-            outcome={project.data.outcome}
-            tech={project.data.tech}
-            period={project.data.period}
-            href={`/projects/${project.id}/`}
-          />
+    </section>
+
+    <section class="beat">
+      <h2 class="beat-title">Identifying the car</h2>
+      <p class="lede">
+        Before any of the above starts, the system has to know which car it's looking at —
+        billing and retrieval both depend on it, before the driver has even left the
+        cabin.
+      </p>
+      <MachineVision />
+      <div class="project-inline">
+        <ProjectStatCard
+          index={3}
+          title={vision.data.title}
+          outcome={vision.data.outcome}
+          tech={vision.data.tech}
+          period={vision.data.period}
+          href={`/projects/${vision.id}/`}
+        />
+      </div>
+    </section>
+
+    <section class="beat">
+      <h2 class="beat-title">Configuring a plant, not programming one</h2>
+      <p class="lede">
+        Every installation used to mean rewriting controller logic from scratch on site.
+        Now the machine parameters for a facility live in one database and push down to
+        every controller over OPC&nbsp;UA at commissioning time — a new site gets
+        configured, not programmed.
+      </p>
+      <IndustryStack />
+      <div class="project-inline">
+        <ProjectStatCard
+          index={4}
+          title={scada.data.title}
+          outcome={scada.data.outcome}
+          tech={scada.data.tech}
+          period={scada.data.period}
+          href={`/projects/${scada.id}/`}
+        />
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- How he got there.                                            -->
+    <!-- ============================================================ -->
+    <section class="beat">
+      <h2 class="beat-title">How I got here</h2>
+      <p class="lede">
+        {years} years, three real steps: an assistant electrical engineer at a state
+        railway, then two titles at the same automation company — hired to write software,
+        promoted into running the electrical side of the installation on site.
+      </p>
+      {parkolay && railways && <CareerLadder model={model} />}
+    </section>
+
+    <section class="beat">
+      <h2 class="beat-title">Before automated parking</h2>
+      <p class="lede">
+        The first job was generator control and safety logic, not car parks: a spring
+        manufacturing line and a train-wagon plant at Pakistan Railways, drawn up in EPLAN.
+      </p>
+      <SingleLine />
+      <p class="lede lede--after">
+        The P&amp;ID underneath that generator set — a level loop throttling fuel feed into
+        the day tank, in the same ISA-5.1 notation used across the plant's drawings.
+      </p>
+      <PidLoop />
+      <p class="lede lede--after">
+        And the control logic itself, the same rung in two IEC&nbsp;61131-3 languages: a
+        seal-in keeps the motor running once started, until the stop button or a safety
+        interlock drops it out.
+      </p>
+      <CodesysLogic />
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- What it runs on, the full record, contact.                   -->
+    <!-- ============================================================ -->
+    <section class="beat">
+      <h2 class="beat-title">What this runs on</h2>
+      <p class="lede">
+        Grouped by what it's for, not rated by how well I know it — controllers and
+        programming languages, industrial protocols, SCADA and HMI, software and data,
+        electrical design and safety.
+      </p>
+      <CapabilityMap model={model} />
+    </section>
+
+    <section class="beat">
+      <h2 class="beat-title">The full record</h2>
+      <p class="lede">
+        Every role, research post, and degree, in one scan.
+      </p>
+      <CareerTimeline model={model} />
+    </section>
+
+    <section class="beat beat--contact">
+      <h2 class="beat-title">Get in touch</h2>
+      <p class="lede">
+        {model.profile.workAuthorization}
+      </p>
+      <ul class="contact-list">
+        <li>
+          <span class="contact-label">Email</span>
+          <a href={`mailto:${model.profile.email}`}>{model.profile.email}</a>
+        </li>
+        {model.profile.links.map((link) => (
+          <li>
+            <span class="contact-label">{link.label}</span>
+            <a href={link.url}>{link.url.replace('https://', '')}</a>
+          </li>
         ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--muted">
-    <div class="section-inner">
-      <div class="section-head">
-        <h2 class="section-title">Toolset</h2>
-        <a href="/experience/" class="section-link">Full experience &rarr;</a>
-      </div>
-      <ul class="tool-rail">
-        {controllers.map((item) => <li>{item}</li>)}
+        <li>
+          <span class="contact-label">Resume</span>
+          <a href="/resume/">Read online</a> &middot; <a href="/resume.pdf">Download PDF</a>
+        </li>
       </ul>
-    </div>
-  </section>
+    </section>
+  </article>
 
   <Footer slot="footer" />
 </Base>
 
 <style>
-  .hero {
-    padding-block: var(--spacing-section);
-    background-image:
-      linear-gradient(var(--color-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
-    background-size: 100% 3rem, 3rem 100%;
-    background-position: 0 0;
-    -webkit-mask-image: linear-gradient(to bottom, black, transparent 92%);
-    mask-image: linear-gradient(to bottom, black, transparent 92%);
-  }
-  .hero-inner {
-    max-width: 64rem;
+  .page {
+    max-width: 54rem;
     margin-inline: auto;
     padding-inline: var(--spacing-gutter);
   }
 
+  /* ---- hero: everything a visitor needs, first viewport, no reveal ---- */
+  .hero {
+    padding-block: clamp(2.5rem, 6vw, 4rem) clamp(2rem, 5vw, 3rem);
+  }
   .eyebrow {
     font-family: var(--font-mono);
     font-size: var(--text-small);
     letter-spacing: var(--tracking-label, 0.06em);
     text-transform: uppercase;
-    color: var(--color-ink-muted);
+    color: var(--color-accent);
   }
-
   .hero-name {
-    margin-top: 0.75rem;
+    margin-top: 0.5rem;
     font-size: var(--text-display);
     font-weight: 600;
     letter-spacing: -0.02em;
-    line-height: 0.95;
-    max-width: 20ch;
+    line-height: 1;
   }
-
   .hero-summary {
-    margin-top: 1.75rem;
-    max-width: 56ch;
+    margin-top: 1.25rem;
+    max-width: 62ch;
     font-size: var(--text-h3);
     line-height: 1.5;
     color: var(--color-ink-muted);
   }
-
-  .hero-meta {
-    margin-top: 2rem;
-    display: grid;
-    gap: 0.5rem;
-    font-size: var(--text-small);
-    max-width: 42rem;
+  .hero :global(.key-figures) {
+    margin-top: clamp(2rem, 5vw, 2.75rem);
   }
-  .hero-meta-label {
+
+  /* ---- narrative beats: flowing, not boxed. A hairline rule marks the
+         movement to a new beat, not a heavy banner. ---- */
+  .beat {
+    padding-block: clamp(2.5rem, 6vw, var(--spacing-section));
+    border-top: 1px solid var(--color-line);
+  }
+  .beat-title {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label, 0.06em);
+    color: var(--color-ink-muted);
+  }
+  .lede {
+    margin-top: 0.9rem;
+    max-width: 62ch;
+    font-size: var(--text-body);
+    line-height: var(--leading-body, 1.7);
+    color: var(--color-ink);
+  }
+  .lede--after {
+    margin-top: clamp(2rem, 5vw, 2.75rem);
+  }
+
+  .beat :global(.diagram) {
+    margin-top: 1.25rem;
+  }
+
+  .project-inline {
+    margin-top: clamp(2rem, 5vw, 2.75rem);
+    max-width: 28rem;
+  }
+
+  .beat :global(.ladder),
+  .beat :global(.capability-map),
+  .beat :global(.timeline) {
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .beat--contact {
+    padding-bottom: clamp(3rem, 8vw, 5rem);
+  }
+  .contact-list {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    list-style: none;
+    padding: 0;
+    font-size: var(--text-small);
+  }
+  .contact-label {
     display: inline-block;
-    min-width: 8.5rem;
+    min-width: 6rem;
     font-family: var(--font-mono);
     text-transform: uppercase;
     letter-spacing: var(--tracking-label, 0.06em);
     color: var(--color-accent);
   }
-
-  .section {
-    padding-block: var(--spacing-section);
-    border-top: 1px solid var(--color-line);
-  }
-  .section--muted {
-    background: var(--color-surface-raised);
-  }
-  .section-inner {
-    max-width: 64rem;
-    margin-inline: auto;
-    padding-inline: var(--spacing-gutter);
-  }
-
-  .section-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem 1.5rem;
-  }
-  .section-title {
-    font-size: var(--text-h2);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .section-link {
-    font-family: var(--font-mono);
-    font-size: var(--text-small);
-    color: var(--color-accent);
+  .contact-list a {
+    color: var(--color-ink);
     text-decoration: underline;
+    text-decoration-color: var(--color-line);
     text-underline-offset: 3px;
-    white-space: nowrap;
   }
-
-  .project-grid {
-    margin-top: 2.5rem;
-    display: grid;
-    gap: 1.25rem;
-    grid-template-columns: 1fr;
-  }
-  @media (min-width: 700px) {
-    .project-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-
-  .tool-rail {
-    margin-top: 2rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    list-style: none;
-    padding: 0;
-  }
-  .tool-rail li {
-    font-family: var(--font-mono);
-    font-size: var(--text-small);
-    padding: 0.4em 0.75em;
-    border: 1px solid var(--color-line);
-    background: var(--color-surface);
-  }
+  .contact-list a:hover { text-decoration-color: var(--color-accent); }
 </style>

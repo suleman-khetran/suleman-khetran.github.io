@@ -2,19 +2,19 @@
 /**
  * ProjectStatCard — a project card in the GitRanks repository-card idiom:
  * title, the real outcome metric pulled out large and legible, period,
- * and a TechComposition bar of the project's technologies underneath.
+ * and the project's technology stack listed underneath.
  *
  * The big numeral is extracted from the project's own `outcome` string in
  * content/projects/*.md (e.g. "…roughly 40% per project" -> "40%") —
  * never a separate invented figure. The full outcome sentence still
  * renders in full beneath it, so nothing is lost to the extraction.
  *
- * The composition bar weights each listed technology equally (there is no
- * per-technology usage metric in content/projects/*.md), so it reads as
- * "this project's real tech stack, in equal parts" rather than a fabricated
- * proportion.
+ * Technologies are listed as plain chips, NOT as a proportional composition
+ * bar. content/projects/*.md carries no per-technology usage metric, so any
+ * bar would have to weight them equally and would render percentages like
+ * "12.5%" that look measured but are just 1/n. On a CV that reads as
+ * fabricated data, so the percentages are deliberately not shown.
  */
-import TechComposition from './TechComposition.astro';
 
 interface Props {
   index: number;
@@ -39,7 +39,6 @@ function extractMetric(text: string): { number: string; unit: string | null } | 
 }
 
 const metric = extractMetric(outcome);
-const segments = tech.map((t) => ({ label: t, value: 1 }));
 ---
 <a href={href} class="stat-card">
   <div class="stat-card-top">
@@ -57,12 +56,29 @@ const segments = tech.map((t) => ({ label: t, value: 1 }));
   )}
   <p class="stat-card-outcome">{outcome}</p>
 
-  <div class="stat-card-tech">
-    <TechComposition segments={segments} caption={`${title} technology stack`} />
-  </div>
+  <ul class="stat-card-tech" aria-label={`${title} technology stack`}>
+    {tech.map((t) => <li class="tech-chip">{t}</li>)}
+  </ul>
 </a>
 
 <style>
+  .stat-card-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tech-chip {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.7rem;
+    line-height: 1.4;
+    padding: 0.2rem 0.45rem;
+    border: 1px solid var(--color-line);
+    color: var(--color-ink-muted);
+    white-space: nowrap;
+  }
   .stat-card {
     display: flex;
     flex-direction: column;

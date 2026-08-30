@@ -10,7 +10,7 @@
  * CoDeSys 3.5 for bending and tamping machines (content/roles/pakistan-
  * railways.md). Motor start/stop with a seal-in contact and a safety
  * interlock: Start_PB (NO) in parallel with the Motor_Run seal-in contact
- * (NO), in series with Stop_PB (NC) and Safety_Interlock (NC), driving the
+ * (NO), in series with Stop_PB (NC) and Safety_OK (NC), driving the
  * Motor_Run coil. The ST assignment is the exact boolean network the rung
  * evaluates every scan — not a loose paraphrase.
  */
@@ -18,7 +18,7 @@
 <figure class="diagram diagram--inline reveal-on-enter">
   <div class="diagram-frame">
     <svg
-      viewBox="0 0 460 210"
+      viewBox="0 0 480 210"
       role="img"
       aria-labelledby="cds-title cds-desc"
       class="diagram-svg"
@@ -27,11 +27,10 @@
       <desc id="cds-desc">
         The same IEC 61131-3 logic in two languages. A ladder rung: a normally-open
         Start_PB contact, in parallel with a normally-open Motor_Run seal-in contact, in
-        series with a normally-closed Stop_PB contact and a normally-closed
-        Safety_Interlock contact, driving the Motor_Run coil. Beside it, the equivalent
-        structured text assignment: Motor_Run assigned true only when Start_PB or the
-        existing Motor_Run state is true, and Stop_PB is false, and Safety_Interlock is
-        false.
+        series with a normally-closed Stop_PB contact and a normally-closed Safety_OK
+        contact, driving the Motor_Run coil. Beside it, the equivalent structured text
+        assignment: Motor_Run assigned true only when Start_PB or the existing Motor_Run
+        state is true, and Stop_PB is false, and Safety_OK is false.
       </desc>
 
       <filter id="cds-sketch" x="-5%" y="-5%" width="110%" height="110%">
@@ -39,12 +38,12 @@
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
       </filter>
 
-      <line x1="235" y1="14" x2="235" y2="196" class="line-hair divider" />
+      <line x1="262" y1="14" x2="262" y2="196" class="line-hair divider" />
 
       <g class="cds-linework" filter="url(#cds-sketch)">
         <!-- Ladder rails -->
         <line x1="30" y1="20" x2="30" y2="170" class="line-med rail" />
-        <line x1="210" y1="20" x2="210" y2="170" class="line-med rail" />
+        <line x1="250" y1="20" x2="250" y2="170" class="line-med rail" />
 
         <!-- Main rung: Start (NO) -> junction -> Stop (NC) -> Safety (NC) -> coil -->
         <line x1="30" y1="50" x2="45" y2="50" class="line-thin" />
@@ -53,21 +52,20 @@
         <line x1="45" y1="50" x2="64" y2="50" class="line-thin" />
         <line x1="76" y1="50" x2="100" y2="50" class="line-thin" />
 
-        <line x1="124" y1="46" x2="124" y2="56" class="line-med" />
-        <line x1="136" y1="46" x2="136" y2="56" class="line-med" />
-        <line x1="120" y1="58" x2="140" y2="44" class="line-thin" />
-        <line x1="100" y1="50" x2="124" y2="50" class="line-thin" />
-        <line x1="136" y1="50" x2="160" y2="50" class="line-thin" />
+        <line x1="134" y1="46" x2="134" y2="56" class="line-med" />
+        <line x1="146" y1="46" x2="146" y2="56" class="line-med" />
+        <line x1="130" y1="58" x2="150" y2="44" class="line-thin" />
+        <line x1="100" y1="50" x2="134" y2="50" class="line-thin" />
+        <line x1="146" y1="50" x2="170" y2="50" class="line-thin" />
 
-        <line x1="164" y1="46" x2="164" y2="56" class="line-med" />
-        <line x1="176" y1="46" x2="176" y2="56" class="line-med" />
-        <line x1="160" y1="58" x2="180" y2="44" class="line-thin" />
-        <line x1="160" y1="50" x2="164" y2="50" class="line-thin" />
-        <line x1="176" y1="50" x2="190" y2="50" class="line-thin" />
+        <line x1="194" y1="46" x2="194" y2="56" class="line-med" />
+        <line x1="206" y1="46" x2="206" y2="56" class="line-med" />
+        <line x1="190" y1="58" x2="210" y2="44" class="line-thin" />
+        <line x1="170" y1="50" x2="194" y2="50" class="line-thin" />
+        <line x1="206" y1="50" x2="225" y2="50" class="line-thin" />
 
-        <circle cx="199" cy="50" r="9" class="line-med coil" />
-        <line x1="190" y1="50" x2="190" y2="50" class="line-thin" />
-        <line x1="208" y1="50" x2="210" y2="50" class="line-thin" />
+        <circle cx="234" cy="50" r="9" class="line-med coil" />
+        <line x1="243" y1="50" x2="250" y2="50" class="line-thin" />
 
         <!-- Seal-in branch, parallel with Start_PB -->
         <line x1="45" y1="50" x2="45" y2="95" class="line-thin" />
@@ -80,25 +78,26 @@
         <line x1="90" y1="50" x2="100" y2="50" class="line-thin" />
 
         <!-- Ladder code panel border -->
-        <rect x="250" y="26" width="196" height="150" rx="2" class="line-hair" />
+        <rect x="272" y="26" width="196" height="150" rx="2" class="line-hair" />
       </g>
 
       <!-- Crisp text layer -->
       <g class="cds-text">
         <text x="30" y="16" class="label heading">Ladder — Rung 1</text>
         <text x="70" y="70" class="label label-center">Start_PB</text>
-        <text x="130" y="70" class="label label-center">Stop_PB</text>
-        <text x="172" y="70" class="label label-center">Safety_Interlock</text>
-        <text x="199" y="76" class="label label-center">Motor_Run</text>
+        <text x="234" y="34" class="label label-center">Motor_Run</text>
+        <text x="140" y="70" class="label label-center">Stop_PB</text>
+        <text x="200" y="70" class="label label-center">Safety_OK</text>
         <text x="70" y="115" class="label label-center">Motor_Run</text>
         <text x="70" y="127" class="label label-center">(seal-in)</text>
 
-        <text x="250" y="16" class="label heading">Structured Text</text>
-        <text x="262" y="52" class="code code-comment">// start/stop, seal-in, safety interlock</text>
-        <text x="262" y="74" class="code"><tspan class="code-var">Motor_Run</tspan> :=</text>
-        <text x="272" y="94" class="code">( <tspan class="code-var">Start_PB</tspan> OR <tspan class="code-var">Motor_Run</tspan> )</text>
-        <text x="272" y="114" class="code">AND NOT <tspan class="code-var">Stop_PB</tspan></text>
-        <text x="272" y="134" class="code">AND NOT <tspan class="code-var">Safety_Interlock</tspan>;</text>
+        <text x="272" y="16" class="label heading">Structured Text</text>
+        <text x="284" y="48" class="code code-comment">// motor start/stop,</text>
+        <text x="284" y="62" class="code code-comment">// seal-in + interlock</text>
+        <text x="284" y="86" class="code"><tspan class="code-var">Motor_Run</tspan> :=</text>
+        <text x="294" y="106" class="code">( <tspan class="code-var">Start_PB</tspan> OR <tspan class="code-var">Motor_Run</tspan> )</text>
+        <text x="294" y="126" class="code">AND NOT <tspan class="code-var">Stop_PB</tspan></text>
+        <text x="294" y="146" class="code">AND NOT <tspan class="code-var">Safety_OK</tspan>;</text>
       </g>
     </svg>
   </div>
