@@ -1,0 +1,74 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm test
+
+      # PDF generation (scripts/build-pdf.mjs) shells out to the system
+      # Chromium binary's CLI --print-to-pdf flag against a file:// URL —
+      # see the DESIGN NOTE at the top of that script (Controller Ruling
+      # 10). Playwright is not used anywhere in this project.
+      #
+      # The `chromium-browser` apt package on Ubuntu is a transitional
+      # package that pulls in the Chromium snap; the plain `chromium`
+      # package is not published for every Ubuntu release. Rather than
+      # guess which one exists on the current ubuntu-latest image, try
+      # both and resolve whichever binary actually lands on PATH, then
+      # pin that exact path into CHROMIUM_PATH for the build step instead
+      # of trusting build-pdf.mjs's own fallback probe (which only checks
+      # a fixed list of /usr/bin paths and would miss a snap wrapper
+      # installed elsewhere).
+      - name: Install Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y chromium-browser || sudo apt-get install -y chromium
+          CHROMIUM_BIN="$(command -v chromium-browser || command -v chromium || true)"
+          if [ -z "$CHROMIUM_BIN" ]; then
+            echo "::error::No chromium/chromium-browser binary found on PATH after install" >&2
+            exit 1
+          fi
+          echo "Resolved Chromium binary: $CHROMIUM_BIN"
+          echo "CHROMIUM_PATH=$CHROMIUM_BIN" >> "$GITHUB_ENV"
+
+      - run: pnpm build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
