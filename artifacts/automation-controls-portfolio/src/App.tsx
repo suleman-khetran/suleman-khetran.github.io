@@ -4,6 +4,9 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
+import { ParkuleDiagram } from '@/components/systems/ParkuleDiagram';
+import { ParkonforDiagram } from '@/components/systems/ParkonforDiagram';
+import { ParkMatrixDiagram } from '@/components/systems/ParkMatrixDiagram';
 import {
   ArrowDown,
   ArrowRight,
@@ -35,14 +38,63 @@ import {
 
 const queryClient = new QueryClient();
 
-type SectionId = 'top' | 'systems' | 'work' | 'toolkit' | 'profile' | 'about' | 'contact';
+type SectionId = 'top' | 'systems' | 'work' | 'systems-delivered' | 'toolkit' | 'profile' | 'about' | 'contact';
 
 const navItems: { id: SectionId; label: string }[] = [
   { id: 'systems', label: 'Systems' },
   { id: 'work', label: 'Experience' },
+  { id: 'systems-delivered', label: 'Systems delivered' },
   { id: 'toolkit', label: 'Toolkit' },
   { id: 'profile', label: 'Skill map' },
   { id: 'about', label: 'About' },
+];
+
+const systemsDelivered = [
+  {
+    id: 'parkule',
+    name: 'Parkule',
+    kind: 'Fully automated car parking system',
+    summary: 'A tower that moves the car with lifts and shuttles — no ramps, no driving lanes, no driver inside the structure.',
+    Diagram: ParkuleDiagram,
+    specs: [
+      '50% less required parking area than conventional parking',
+      'Car weight 2500–3000 kg · platform width 210–240 cm · car height 160–200 cm',
+      'CE certified to EN 14010, compliant with 2006/42/EC',
+      'Sensor-based protection at every stage of travel',
+    ],
+    role: 'Commissioned 6 of these robotic systems — lifts, conveyors, and turntables. Programmed the Siemens S7-1200 (TIA Portal) and Allen-Bradley FLEX 5000 (RSLogix 5000) controllers, integrated SICK safety controllers and LMS111 LiDAR scanners plus Leuze DDLS 200 optical data transceivers, and tuned the motion axes to 87 Hz — about 73% more continuous power from the same motor frame. Built the Python + OPC UA SCADA platform and the 3D BabylonJS operator interface that supervise these installations.',
+    href: 'https://www.otomatik.com.tr/EN/53-Products/322-Fully-Automated-Car-Parking-Systems/1714-Parkule/',
+  },
+  {
+    id: 'parkonfor',
+    name: 'Parkonfor 111 PT',
+    kind: 'Semi-automatic hydraulic pit system',
+    summary: 'A three-level hydraulic stacker that reaches its rear row with a sliding bridge, so the pit only needs to be 25 cm deep instead of fully excavated.',
+    Diagram: ParkonforDiagram,
+    specs: [
+      'Semi-automatic, hydraulic, pit type — up to 3 rows, 10 arrays',
+      'Sliding bridge gives rear-row access from a 25 cm pit',
+      'No columns at the system entrance from the corridor',
+      'Car weight 2200–2800 kg · platform width 230–270 cm · car height 150–205 cm',
+      'Remote multi-panel doors, touch-screen operator interface',
+    ],
+    role: 'Commissioned 9 of these semi-automatic hydraulic stacker systems, using Lenze and GMT controllers.',
+    href: 'https://www.otomatik.com.tr/EN/53-Products/323-Parking-Systems-With-Pit/2503-Parkonfor-111-PT/',
+  },
+  {
+    id: 'parkmatrix',
+    name: 'ParkMatrix',
+    kind: 'Self-driven stackable pallet system',
+    summary: 'A puzzle grid of self-driven pallets that stack and route cars around fixed structural columns, instead of needing a column-free bay.',
+    Diagram: ParkMatrixDiagram,
+    specs: [
+      'Self-driven, stackable pallets — plug-and-play installation',
+      'Routes around existing structural columns',
+      'Stacked platforms cut unnecessary manoeuvres and energy use',
+    ],
+    role: 'Led the ParkMatrix AGV development: designed the multi-AGV control architecture over LoRa and selected materials against IEC 61800-5-1, IEC 60204-1, and SIL-3 requirements.',
+    href: 'https://park-matrix.com/',
+  },
 ];
 
 const capabilities = [
@@ -391,16 +443,16 @@ function Home() {
             </Reveal>
           </div>
           <Reveal className="relative" delay={2}>
-            <div className="hero-machine min-h-[430px] p-6 sm:p-8">
+            <div className="hero-machine flex min-h-[430px] flex-col p-6 sm:p-8">
               <div className="relative z-10 flex items-start justify-between">
                 <span className="font-mono-ui text-[10px] uppercase tracking-[.18em] text-orange-300">System / 001</span>
                 <span className="flex items-center gap-2 font-mono-ui text-[10px] uppercase tracking-[.16em] text-slate-300"><span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" /> Live logic</span>
               </div>
-              <div className="relative z-10 mt-16">
+              <div className="relative z-10 mt-14">
                 <p className="font-mono-ui text-xs uppercase tracking-[.2em] text-orange-300">The working layer</p>
                 <h2 className="mt-4 max-w-sm font-display text-5xl leading-[.92] tracking-[-.05em] sm:text-6xl">Electrical intent, made physical.</h2>
               </div>
-              <div className="blueprint-card absolute inset-x-6 bottom-6 top-[235px] border border-[hsla(var(--primary-foreground),.18)] p-5 sm:inset-x-8 sm:bottom-8">
+              <div className="blueprint-card relative z-10 mt-10 min-h-[178px] flex-1 border border-[hsla(var(--primary-foreground),.18)] p-5">
                 <svg viewBox="0 0 420 178" className="h-full w-full" fill="none" aria-label="Control system schematic">
                   <path d="M16 116H82V58H146V116H218V38H282V116H345V78H404" stroke="hsla(43,76%,91%,.5)" strokeWidth="1.5" />
                   <path d="M16 137H110V158H194V137H274V158H404" stroke="hsl(31,88%,52%)" strokeWidth="2" className="route-dash" />
@@ -477,6 +529,59 @@ function Home() {
                 </button>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="systems-delivered" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 py-28 sm:px-8 lg:px-10 lg:py-36">
+          <Reveal>
+            <SectionHeading
+              kicker="Systems delivered"
+              title={<>Three machines,<br /><span className="text-slate-400">built and commissioned.</span></>}
+              body="Real automated and semi-automated parking systems, with the mechanism behind each one and the part of it he was responsible for."
+            />
+          </Reveal>
+          <div className="mt-16 space-y-16">
+            {systemsDelivered.map((system, index) => {
+              const Diagram = system.Diagram;
+              return (
+                <Reveal key={system.id} delay={(index % 3) + 1}>
+                  <article className="grid gap-8 border border-[hsl(var(--border))] bg-[hsla(var(--card),.65)] p-6 sm:p-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12" data-testid={`system-${system.id}`}>
+                    <div>
+                      <p className="font-mono-ui text-[10px] uppercase tracking-[.16em] text-[hsl(var(--accent-foreground))]">{system.kind}</p>
+                      <h3 className="mt-3 font-display text-4xl tracking-[-.04em]">{system.name}</h3>
+                      <p className="mt-4 max-w-md text-[15px] leading-7 text-slate-600">{system.summary}</p>
+
+                      <ul className="mt-6 space-y-2 border-t border-[hsl(var(--border))] pt-5">
+                        {system.specs.map((spec) => (
+                          <li key={spec} className="flex gap-3 text-sm leading-6 text-slate-500">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[hsl(var(--accent))]" />
+                            {spec}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="mt-6 border-t border-[hsl(var(--border))] pt-5">
+                        <p className="font-mono-ui text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">His role</p>
+                        <p className="mt-2 text-sm leading-7 text-slate-600">{system.role}</p>
+                      </div>
+
+                      <a
+                        href={system.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-6 inline-flex items-center gap-2 font-mono-ui text-[11px] font-bold uppercase tracking-[.14em] text-[hsl(var(--accent-foreground))] underline underline-offset-4"
+                        data-testid={`link-${system.id}`}
+                      >
+                        Official product page <ArrowUpRight size={14} />
+                      </a>
+                    </div>
+                    <div className="flex items-center border border-[hsl(var(--border))] bg-[hsl(var(--background))] p-4 sm:p-6">
+                      <Diagram />
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </section>
 
