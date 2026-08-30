@@ -379,7 +379,7 @@ function Home() {
 
   return (
     <div className="portfolio-shell min-h-[100dvh] overflow-x-hidden">
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-[hsla(var(--border),.75)] bg-[hsla(var(--background),.86)] backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-[hsl(var(--border) / .75)] bg-[hsl(var(--background) / .86)] backdrop-blur-md">
         <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-5 sm:px-8 lg:px-10">
           <button onClick={() => scrollToSection('top')} className="group flex items-center gap-3 text-left" data-testid="button-home">
             <span className="flex h-9 w-9 items-center justify-center bg-[hsl(var(--primary))] font-mono-ui text-xs font-bold text-[hsl(var(--accent))]">MSK</span>
@@ -458,7 +458,7 @@ function Home() {
                 <p className="font-mono-ui text-xs uppercase tracking-[.2em] text-orange-300">The working layer</p>
                 <h2 className="mt-4 max-w-sm font-display text-5xl leading-[.92] tracking-[-.05em] sm:text-6xl">Electrical intent, made physical.</h2>
               </div>
-              <div className="blueprint-card relative z-10 mt-10 min-h-[178px] flex-1 border border-[hsla(var(--primary-foreground),.18)] p-5">
+              <div className="blueprint-card relative z-10 mt-10 min-h-[178px] flex-1 border border-[hsl(var(--primary-foreground) / .18)] p-5">
                 <svg viewBox="0 0 420 178" className="h-full w-full" fill="none" aria-label="Control system schematic">
                   <path d="M16 116H82V58H146V116H218V38H282V116H345V78H404" stroke="hsla(43,76%,91%,.5)" strokeWidth="1.5" />
                   <path d="M16 137H110V158H194V137H274V158H404" stroke="hsl(31,88%,52%)" strokeWidth="2" className="route-dash" />
@@ -519,7 +519,7 @@ function Home() {
             <div className="mt-20">
               {experience.map((item, index) => (
                 <Reveal key={item.company + item.year} delay={(index % 3) + 1}>
-                  <article className="group grid border-t border-[hsla(var(--primary-foreground),.16)] py-8 md:grid-cols-[150px_1fr_1.15fr] md:gap-10 lg:py-10" data-testid={`experience-${index}`}>
+                  <article className="group grid border-t border-[hsl(var(--primary-foreground) / .16)] py-8 md:grid-cols-[150px_1fr_1.15fr] md:gap-10 lg:py-10" data-testid={`experience-${index}`}>
                     <div className="font-mono-ui text-[11px] uppercase tracking-[.15em] text-orange-300">{item.year}</div>
                     <div className="mt-4 md:mt-0">
                       <h3 className="font-display text-3xl tracking-[-.04em] transition-colors group-hover:text-orange-300">{item.role}</h3>
@@ -529,7 +529,7 @@ function Home() {
                   </article>
                 </Reveal>
               ))}
-              <div className="border-t border-[hsla(var(--primary-foreground),.16)] pt-7">
+              <div className="border-t border-[hsl(var(--primary-foreground) / .16)] pt-7">
                 <button onClick={downloadCv} className="group flex items-center gap-3 font-mono-ui text-[11px] font-bold uppercase tracking-[.16em] text-orange-300" data-testid="button-download-cv-experience">
                   Download the full CV <ArrowRight size={16} className="transition-transform group-hover:translate-x-2" />
                 </button>
@@ -551,7 +551,7 @@ function Home() {
               const Diagram = system.Diagram;
               return (
                 <Reveal key={system.id} delay={(index % 3) + 1}>
-                  <article className="grid gap-8 border border-[hsl(var(--border))] bg-[hsla(var(--card),.65)] p-6 sm:p-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12" data-testid={`system-${system.id}`}>
+                  <article className="grid gap-8 border border-[hsl(var(--border))] bg-[hsl(var(--card) / .65)] p-6 sm:p-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12" data-testid={`system-${system.id}`}>
                     <div>
                       <p className="font-mono-ui text-[10px] uppercase tracking-[.16em] text-[hsl(var(--accent-foreground))]">{system.kind}</p>
                       <h3 className="mt-3 font-display text-4xl tracking-[-.04em]">{system.name}</h3>
@@ -613,7 +613,7 @@ function Home() {
               const Icon = item.icon;
               return (
                 <Reveal key={item.number} delay={(index % 3) + 1}>
-                  <article className="capability-card h-full border border-[hsl(var(--border))] bg-[hsla(var(--card),.65)] p-6 sm:p-8" data-testid={`capability-${item.number}`}>
+                  <article className="capability-card h-full border border-[hsl(var(--border))] bg-[hsl(var(--card) / .65)] p-6 sm:p-8" data-testid={`capability-${item.number}`}>
                     <div className="flex items-start justify-between">
                       <Icon size={28} strokeWidth={1.5} className="text-[hsl(var(--accent-foreground))]" />
                       <span className="font-mono-ui text-[10px] text-slate-400">{item.number}</span>
@@ -770,11 +770,11 @@ function Home() {
                    </div>
                    <div className="mt-10">
                      {fullTimeline.map((item) => (
-                       <article key={`${item.year}-${item.title}`} className="group grid gap-4 border-t border-[hsla(var(--primary-foreground),.16)] py-7 sm:grid-cols-[90px_1fr_190px] sm:items-start sm:gap-6" data-testid={`timeline-${item.year}-${item.kind.toLowerCase()}`}>
+                       <article key={`${item.year}-${item.title}`} className="group grid gap-4 border-t border-[hsl(var(--primary-foreground) / .16)] py-7 sm:grid-cols-[90px_1fr_190px] sm:items-start sm:gap-6" data-testid={`timeline-${item.year}-${item.kind.toLowerCase()}`}>
                          <span className="font-display text-3xl tracking-[-.04em] text-orange-300">{item.year}</span>
                          <div>
                            <div className="flex flex-wrap items-center gap-3">
-                             <span className="border border-[hsla(var(--primary-foreground),.25)] px-2 py-1 font-mono-ui text-[9px] uppercase tracking-[.12em] text-slate-300">{item.kind}</span>
+                             <span className="border border-[hsl(var(--primary-foreground) / .25)] px-2 py-1 font-mono-ui text-[9px] uppercase tracking-[.12em] text-slate-300">{item.kind}</span>
                              <h4 className="font-display text-2xl tracking-[-.03em] transition-colors group-hover:text-orange-300">{item.title}</h4>
                            </div>
                            <p className="mt-2 text-sm text-slate-400">{item.place}</p>
@@ -796,7 +796,7 @@ function Home() {
                   <h2 className="max-w-3xl font-display text-6xl leading-[.87] tracking-[-.07em] text-[hsl(var(--accent-foreground))] sm:text-8xl">Have a machine<br />that needs to work?</h2>
                 </div>
                 <div>
-                  <p className="text-lg leading-8 text-[hsla(var(--accent-foreground),.78)]">Open to automation and controls engineering, commissioning and site engineering, and PLC/SCADA roles. For a difficult system, or a thoughtful conversation about one, start here.</p>
+                  <p className="text-lg leading-8 text-[hsl(var(--accent-foreground) / .78)]">Open to automation and controls engineering, commissioning and site engineering, and PLC/SCADA roles. For a difficult system, or a thoughtful conversation about one, start here.</p>
                   <a href="mailto:suleman.0101@gmail.com?subject=Automation%20%26%20Controls%20role" className="mt-8 inline-flex items-center gap-3 border-2 border-[hsl(var(--accent-foreground))] px-5 py-3.5 text-sm font-bold text-[hsl(var(--accent-foreground))] transition-colors hover:bg-[hsl(var(--accent-foreground))] hover:text-[hsl(var(--accent))]" data-testid="link-email">
                     <Mail size={16} /> suleman.0101@gmail.com
                   </a>
@@ -809,7 +809,7 @@ function Home() {
                 </div>
               </div>
             </Reveal>
-            <Reveal className="mt-20 flex flex-col justify-between gap-6 border-t border-[hsla(var(--accent-foreground),.25)] pt-6 text-[hsl(var(--accent-foreground))] sm:flex-row sm:items-center" delay={1}>
+            <Reveal className="mt-20 flex flex-col justify-between gap-6 border-t border-[hsl(var(--accent-foreground) / .25)] pt-6 text-[hsl(var(--accent-foreground))] sm:flex-row sm:items-center" delay={1}>
               <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono-ui text-[10px] uppercase tracking-[.14em]"><span>Istanbul, Türkiye</span><span>English / Turkish / Portuguese</span></div>
               <div className="flex gap-5">
                 <button onClick={downloadCv} className="flex items-center gap-2 text-xs font-bold underline underline-offset-4" data-testid="button-download-cv-footer"><Download size={14} /> CV</button>

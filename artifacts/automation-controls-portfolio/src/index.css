@@ -177,7 +177,7 @@
   top: 0;
   width: 28%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, hsla(var(--accent), .85), transparent);
+  background: linear-gradient(90deg, transparent, hsl(var(--accent) / .85), transparent);
   animation: signal-sweep 4s ease-in-out infinite;
 }
 @keyframes signal-sweep {
@@ -197,18 +197,18 @@
   position: absolute;
   width: 440px;
   height: 440px;
-  border: 1px solid hsla(var(--accent), .28);
+  border: 1px solid hsl(var(--accent) / .28);
   border-radius: 50%;
   right: -140px;
   top: -180px;
-  box-shadow: 0 0 0 22px hsla(var(--accent), .035), 0 0 0 44px hsla(var(--accent), .025);
+  box-shadow: 0 0 0 22px hsl(var(--accent) / .035), 0 0 0 44px hsl(var(--accent) / .025);
 }
 .hero-machine::after {
   content: "";
   position: absolute;
   width: 1px;
   height: 150%;
-  background: hsla(var(--primary-foreground), .11);
+  background: hsl(var(--primary-foreground) / .11);
   right: 22%;
   top: -20%;
   transform: rotate(31deg);
@@ -216,8 +216,8 @@
 
 .blueprint-card {
   background:
-    linear-gradient(hsla(var(--primary-foreground), .07) 1px, transparent 1px),
-    linear-gradient(90deg, hsla(var(--primary-foreground), .07) 1px, transparent 1px),
+    linear-gradient(hsl(var(--primary-foreground) / .07) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--primary-foreground) / .07) 1px, transparent 1px),
     hsl(var(--primary));
   background-size: 24px 24px;
 }
@@ -227,7 +227,7 @@
 .system-node:hover * { color: hsl(var(--accent-foreground)); }
 
 .capability-card { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
-.capability-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: hsla(var(--accent), .7); }
+.capability-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: hsl(var(--accent) / .7); }
 
 .timeline-marker { box-shadow: 0 0 0 6px hsl(var(--background)), 0 0 0 7px hsl(var(--accent)); }
 
